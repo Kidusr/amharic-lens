@@ -4,7 +4,7 @@
 // needed. The objects in each photo were found ahead of time by the app's own detector
 // (scripts/detect_scenes.mjs), so a picture opens instantly without the big model download.
 //   Explore: tap anything in the picture to hear its name; it joins the word collection.
-//   Find it: the app says a word, the child hunts for it in the picture.
+//   Find it: a button in the open picture turns it round. The app says a word, the child hunts for it.
 // A glass magnifier follows the finger. Photos and hotspots are in scenes.json; every setting
 // and every word of text is in config.json.
 // Uses helpers from app.js and games.js: cfg, state, text, icon, play, collect, successChime,
@@ -14,7 +14,7 @@ const scenes = {
   data: null,
   found: {},        // scene id -> words tapped there
   done: {},         // scene id -> { explore: true, find: true } rewards already given
-  strip: { explore: document.getElementById("sceneStripExplore"), find: document.getElementById("sceneStripFind") },
+  strip: document.getElementById("sceneStrip"),
   view: document.getElementById("sceneView"),
 
   async load() {
@@ -29,28 +29,28 @@ const scenes = {
   foundIn(s) { return new Set((this.found[s.id] || []).filter((w) => s.objects.some((o) => o.word === w))); },
   completed() { return Object.values(this.done).filter((d) => d.explore).length; },
 
-  // ---------- the strip of picture cards (Explore and Find it tabs) ----------
-  async renderStrip(mode) {
-    const el = this.strip[mode];
-    if (!el) return;
+  // ---------- the strip of picture cards (Explore tab) ----------
+  async renderStrip() {
+    const el = this.strip;
     await this.load();
+    if (state.tab !== "explore" || !this.view.hidden) return;   // the child moved on while it loaded
     const list = this.list();
     el.parentElement.hidden = !list.length;
     el.replaceChildren(...list.map((s) => {
       const have = this.foundIn(s).size;
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "scene-card lg-panel" + (this.done[s.id]?.[mode] ? " done" : "");
+      b.className = "scene-card lg-panel" + (this.done[s.id]?.explore ? " done" : "");
       const pic = document.createElement("span"); pic.className = "sc-pic";
       const img = document.createElement("img"); img.src = s.image; img.alt = ""; img.loading = "lazy"; img.className = "photo"; img.draggable = false;
       pic.append(img);
-      if (this.done[s.id]?.[mode]) pic.append(icon("check", "icon sc-done"));
+      if (this.done[s.id]?.explore) pic.append(icon("check", "icon sc-done"));
       const am = document.createElement("b"); am.lang = "am"; am.textContent = s.am;
       const en = document.createElement("span"); en.className = "sc-en"; en.textContent = s.en;
       const prog = document.createElement("span"); prog.className = "sc-prog";
       prog.textContent = text("sceneProgress", { n: have, total: s.objects.length });
       b.append(pic, am, en, prog);
-      b.addEventListener("click", () => this.open(s, mode));
+      b.addEventListener("click", () => this.open(s, "explore"));
       return li(b);
     }));
     function li(child) { const l = document.createElement("li"); l.append(child); return l; }
@@ -61,7 +61,8 @@ const scenes = {
     this.scene = s; this.mode = mode; this.over = false;
     clearTimeout(this.wait);
     els.viewRow.hidden = true;
-    Object.values(this.strip).forEach((el) => el && (el.parentElement.hidden = true));
+    setFinding(false);   // the camera part steps aside while a picture is open
+    this.strip.parentElement.hidden = true;
     const v = this.view;
     v.hidden = false;
     v.replaceChildren();
@@ -79,7 +80,15 @@ const scenes = {
     title.querySelector("span").textContent = s.en;
     this.progress = document.createElement("span");
     this.progress.className = "game-pill sv-prog";
-    head.append(back, title, this.progress);
+    // One picture, two directions: explore it, or be asked to find things in it.
+    const swap = document.createElement("button");
+    swap.type = "button"; swap.className = "btn btn-gold sv-swap";
+    swap.textContent = text(mode === "find" ? "findStop" : "findStart");
+    swap.addEventListener("click", () => {
+      this.open(s, mode === "find" ? "explore" : "find");
+      this.view.querySelector(".sv-swap").focus({ preventScroll: true });
+    });
+    head.append(back, title, this.progress, swap);
 
     this.prompt = document.createElement("div");
     this.prompt.className = "sv-prompt";
@@ -130,8 +139,9 @@ const scenes = {
     this.over = true;
     this.view.hidden = true;
     this.view.replaceChildren();
-    els.viewRow.hidden = state.tab !== "explore" && state.tab !== "find";
-    if (state.tab === "explore" || state.tab === "find") this.renderStrip(state.tab);
+    els.viewRow.hidden = state.tab !== "explore";
+    updateFinding();
+    if (state.tab === "explore") this.renderStrip();
   },
   updateProgress() {
     const s = this.scene;

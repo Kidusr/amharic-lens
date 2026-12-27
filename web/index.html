@@ -33,10 +33,6 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
           <span data-t="tabExplore"></span>
         </button>
-        <button role="tab" data-tab="find" aria-selected="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
-          <span data-t="tabFind"></span>
-        </button>
         <button role="tab" data-tab="play" aria-selected="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="17" cy="7" r="3"/><path d="M7 12.5a2 2 0 0 1 2-2"/></svg>
           <span data-t="tabPlay"></span>
@@ -84,7 +80,7 @@
     </section>
 
     <div class="view-row" id="viewRow">
-      <!-- Camera stage shared by Explore and Find it.
+      <!-- Camera stage of the Explore tab.
            The video plays on its own layer; the canvas on top only draws boxes. -->
       <section id="stage" class="stage">
         <video id="video" playsinline muted></video>
@@ -119,6 +115,9 @@
           <button id="findWord" class="find-word" lang="am" data-t-title="hearAgain"></button>
           <span id="findHint" class="find-hint"></span>
         </div>
+
+        <button id="findStart" class="btn btn-gold find-start" type="button" data-t="findStart" hidden></button>
+        <div id="modelStatus" class="model-status" role="status" hidden></div>
 
         <div id="celebrate" class="celebrate" hidden>
           <span lang="am" data-t="wellDoneAm"></span>
@@ -164,15 +163,21 @@
       </aside>
     </div>
 
+    <!-- Find it controls, right under the camera while the child is hunting -->
+    <section id="findPanel" class="panel" hidden>
+      <div class="row">
+        <button id="hintBtn" class="btn btn-ghost"></button>
+        <button id="skipBtn" class="btn btn-ghost" data-t="skip"></button>
+        <button id="findStop" class="btn btn-ghost" data-t="findStop"></button>
+      </div>
+      <p class="hint" data-t="findHelp"></p>
+    </section>
+
     <!-- Picture worlds: explore real photos with a finger, no camera needed (scenes.js) -->
     <div class="scene-view" id="sceneView" hidden></div>
-    <section class="scene-strip" id="sceneWrapExplore" hidden>
+    <section class="scene-strip" id="sceneWrap" hidden>
       <div class="panel-head"><h2 data-t="scenesTitle"></h2><p class="hint" data-t="scenesSub"></p></div>
-      <ul class="scene-cards" id="sceneStripExplore"></ul>
-    </section>
-    <section class="scene-strip" id="sceneWrapFind" hidden>
-      <div class="panel-head"><h2 data-t="scenesFindTitle"></h2><p class="hint" data-t="scenesFindSub"></p></div>
-      <ul class="scene-cards" id="sceneStripFind"></ul>
+      <ul class="scene-cards" id="sceneStrip"></ul>
     </section>
 
     <section id="explorePanel" class="panel">
@@ -181,14 +186,6 @@
         <p class="hint" id="exploreHint"></p>
       </div>
       <ul id="seenList" class="cards"></ul>
-    </section>
-
-    <section id="findPanel" class="panel" hidden>
-      <div class="row">
-        <button id="hintBtn" class="btn btn-ghost"></button>
-        <button id="skipBtn" class="btn btn-ghost" data-t="skip"></button>
-      </div>
-      <p class="hint" data-t="findHelp"></p>
     </section>
 
     <section id="playPanel" class="panel" hidden>

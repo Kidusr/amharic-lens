@@ -10,6 +10,7 @@ const els = {
   tools: $("stageTools"), flip: $("flipBtn"), seen: $("seenList"),
   exploreHint: $("exploreHint"), findBanner: $("findBanner"), findWord: $("findWord"),
   findHint: $("findHint"), hintBtn: $("hintBtn"), skipBtn: $("skipBtn"),
+  findStart: $("findStart"), findStop: $("findStop"), modelStatus: $("modelStatus"),
   celebrate: $("celebrate"), stars: $("starCount"), wordCount: $("wordCount"),
   grid: $("wordGrid"), wordsEmpty: $("wordsEmpty"), reset: $("resetBtn"),
   stage: $("stage"), stats: $("stats"), voiceSelect: $("voiceSelect"), slow: $("slowToggle"),
@@ -37,6 +38,7 @@ const state = {
   lastAnySpoken: 0,
   collected: [],
   stars: 0,
+  finding: false,            // Explore turned round: the app names a thing, the child finds it
   target: null,
   targetStreak: 0,
   showHint: false,
@@ -120,24 +122,32 @@ function successChime() {
 }
 
 // ---------- model ----------
+// The object finder is a big download, so it is fetched only when the camera or a photo is
+// used. Its progress shows on top of the camera picture.
+function showModelStatus(message) {
+  els.modelStatus.hidden = !message;
+  if (els.modelStatus.textContent !== message) els.modelStatus.textContent = message;
+}
 function loadModel() {
   if (!state.modelLoading) {
-    els.startMsg.textContent = text("loadingModel");
-    state.modelLoading = Detectors.create(cfg.detector, [...state.words.values()])
+    showModelStatus(text("loadingModel"));
+    const progress = (share) => showModelStatus(text("loadingModelPct", { n: Math.round(share * 100) }));
+    state.modelLoading = Detectors.create(cfg.detector, [...state.words.values()], progress)
       .then(async (m) => {
-        // The first run compiles GPU shaders and is slow; do it before the camera opens.
+        // The first run compiles GPU shaders and is slow; do it before real pictures arrive.
         const blank = document.createElement("canvas");
         blank.width = cfg.camera.width; blank.height = cfg.camera.height;
         await m.detect(blank, 1);
         state.backend = m.backend;
         state.model = m;
         refreshGameWords();
-        els.startMsg.textContent = "";
+        showModelStatus("");
         return m;
       })
       .catch((err) => {
         state.modelLoading = null;
-        els.startMsg.textContent = text("modelFailed");
+        showModelStatus("");
+        err.isModel = true;
         throw err;
       });
   }
@@ -190,10 +200,15 @@ async function startCamera() {
     updateZone();
     els.start.hidden = true;
     els.tools.hidden = false;
+    els.startMsg.textContent = "";
     await loadModel();
     detectLoop();
+    updateFinding();
   } catch (err) {
-    els.startMsg.textContent = text(err?.name === "NotAllowedError" ? "cameraDenied" : "cameraFailed");
+    stopCamera();
+    setFinding(false);
+    els.startMsg.textContent = text(err?.isModel ? "modelFailed" : err?.name === "NotAllowedError" ? "cameraDenied" : "cameraFailed");
+    els.zone.hidden = els.tools.hidden = true;
     els.start.hidden = false;
   } finally {
     els.startBtn.disabled = false;
@@ -208,6 +223,7 @@ async function usePhoto(file) {
   if (!file) return;
   stopCamera();
   state.source = "photo";
+  setFinding(false);   // hunting needs the live camera
   state.photo = await createImageBitmap(file);
   els.stage.classList.add("photo");
   updateZone();
@@ -215,7 +231,12 @@ async function usePhoto(file) {
   els.tools.hidden = false;
   state.detections = [];
   render();
-  try { await loadModel(); } catch { els.start.hidden = false; return; }
+  els.startMsg.textContent = "";
+  try { await loadModel(); } catch {
+    els.startMsg.textContent = text("modelFailed");
+    els.start.hidden = false;
+    return;
+  }
   const preds = await timedDetect(state.photo, cfg.detector.photoMaxObjects);
   handleDetections(preds, state.photo.width, state.photo.height);
 }
@@ -261,7 +282,7 @@ async function detectLoop() {
   if (looping) return;
   looping = true;
   while (state.source === "camera" && state.stream) {
-    const watching = state.tab === "explore" || state.tab === "find";   // save the GPU elsewhere
+    const watching = state.tab === "explore" && !els.viewRow.hidden;   // save the GPU elsewhere
     if (watching && !state.paused && els.video.readyState >= 2 && state.model) {
       const preds = state.zoneOn ? await detectInZone() : await timedDetect(els.video, cfg.detector.maxObjects);
       if (state.source !== "camera") break;
@@ -291,9 +312,9 @@ function handleDetections(preds, w, h) {
   els.zoneLabel.textContent = text(!anyNamed && state.detections.length ? "holdStill" : "zoneLabel");
   render();
 
-  if (state.tab === "find") return checkTarget();
+  if (state.finding) return checkTarget();
 
-  // Explore: most confident object first (the biggest box is often the furniture behind it).
+  // Most confident object first (the biggest box is often the furniture behind it).
   const sorted = state.detections.filter((d) => d.named).sort((a, b) => b.score - a.score);
   const ids = [...new Set(sorted.map((d) => d.id))];
   ids.forEach(collect);
@@ -388,7 +409,7 @@ function render() {
 window.addEventListener("resize", render);
 
 function drawBoxes(scale, ox, oy, dpr) {
-  const inFind = state.tab === "find";
+  const inFind = state.finding;
   const placed = [];   // label rectangles already drawn this frame
   // Smallest boxes first so their labels get the best spot.
   const list = [...state.detections].sort((a, b) => a.box[2] * a.box[3] - b.box[2] * b.box[3]);
@@ -447,7 +468,7 @@ els.canvas.addEventListener("click", (e) => {
   const hit = named.find((d) => inside(d.hit?.label))
     || named.filter((d) => inside(d.hit?.box))
       .sort((a, b) => a.hit.box[2] * a.hit.box[3] - b.hit.box[2] * b.hit.box[3])[0];
-  if (hit) { play(hit.id); if (state.tab === "explore") showCard(hit.id); }
+  if (hit) { play(hit.id); if (!state.finding) showCard(hit.id); }
 });
 
 // ---------- lists ----------
@@ -483,7 +504,28 @@ function renderWords(newId) {
   if (typeof renderStickerBook === "function") return renderStickerBook(newId);
 }
 
-// ---------- Find it game ----------
+// ---------- Find it: a hunt inside Explore ----------
+function setFinding(on) {
+  if (state.finding !== on) {
+    state.finding = on;
+    state.detections = [];
+    state.streak.clear();
+    if (on) nextTarget(); else state.target = null;
+    render();
+    lastSeenKey = "~"; renderSeen([]);
+  }
+  updateFinding();
+}
+// Show the parts that belong to exploring or to hunting.
+function updateFinding() {
+  const on = state.finding, here = !els.viewRow.hidden;   // hidden on other tabs and while a picture is open
+  els.findBanner.hidden = !on;
+  els.flashcard.hidden = on;
+  $("explorePanel").hidden = !here || on;
+  $("findPanel").hidden = !here || !on;
+  els.findStart.hidden = !(here && !on && state.model && state.source === "camera" && state.stream);
+}
+
 function hintText(w) { return state.showHint ? `(${w.tr} · ${w.en})` : `(${w.tr})`; }
 
 function nextTarget() {
@@ -493,15 +535,14 @@ function nextTarget() {
   state.targetStreak = 0;
   els.findWord.textContent = state.target.am;
   els.findHint.textContent = hintText(state.target);
-  setTimeout(() => play(state.target.id), 300);
+  setTimeout(() => state.target && play(state.target.id), 300);
 }
 
 function checkTarget() {
   if (!state.target || state.paused) return;
   const found = state.detections.some((d) => d.named && d.id === state.target.id);
   state.targetStreak = found ? state.targetStreak + 1 : 0;
-  // A photo gives only one frame, so one confident hit is enough there.
-  if (state.targetStreak >= (state.source === "photo" ? 1 : cfg.game.framesToWin)) win();
+  if (state.targetStreak >= cfg.game.framesToWin) win();
 }
 
 function win() {
@@ -512,13 +553,13 @@ function win() {
   saveJSON("stars", state.stars);
   els.stars.textContent = state.stars;
   successChime();
-  setTimeout(() => play(state.target.id), 450);
+  setTimeout(() => state.target && play(state.target.id), 450);
   els.celebrate.hidden = false;
   setTimeout(() => {
     els.celebrate.hidden = true;
     state.paused = false;
     state.detections = [];
-    nextTarget();
+    if (state.finding) nextTarget();   // the child may have stopped meanwhile
   }, cfg.game.celebrateMs);
 }
 
@@ -734,7 +775,7 @@ function endGame(failed) {
 }
 
 // ---------- tabs ----------
-// Each tab has its own address (#find, #play, ...), so the back button and shared links work.
+// Each tab has its own address (#play, #words, ...), so the back button and shared links work.
 // The tab list comes from the buttons in index.html; the first one is the start tab.
 const tabButtons = () => [...document.querySelectorAll(".tabs button")];
 const tabIds = () => tabButtons().map((b) => b.dataset.tab);
@@ -764,23 +805,19 @@ function showTab(tab, { push = false } = {}) {
   ["tabEyebrow", "tabSub"].forEach((id) => ($(id).hidden = !$(id).textContent));
   // Only the current tab is in the Tab order; arrow keys move between tabs.
   tabButtons().forEach((b) => { const on = b.dataset.tab === tab; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; });
-  $("explorePanel").hidden = tab !== "explore";
-  $("findPanel").hidden = tab !== "find";
   $("wordsPanel").hidden = tab !== "words";
   $("fidelPanel").hidden = tab !== "fidel";
   $("playPanel").hidden = tab !== "play";
-  els.viewRow.hidden = tab !== "explore" && tab !== "find";   // the camera belongs to Explore and Find it
+  els.viewRow.hidden = tab !== "explore";   // the camera belongs to Explore
   if (tab === "fidel") fidel.show(); else fidel.hide();
-  // Picture worlds sit under the camera on Explore and Find it; a picture that is open closes on a tab change.
+  // Picture worlds sit under the camera on Explore; a picture that is open closes on a tab change.
   if (!scenes.view.hidden) scenes.close();
-  $("sceneWrapExplore").hidden = true; $("sceneWrapFind").hidden = true;
-  if (tab === "explore" || tab === "find") scenes.renderStrip(tab);
-  els.flashcard.hidden = tab !== "explore";
+  $("sceneWrap").hidden = true;
+  if (tab === "explore") scenes.renderStrip();
   if (tab !== "play") { stopGame(); practice.stop(); }
   if (tab === "play") showGameMenu();
   if (tab === "words") renderWords();
-  els.findBanner.hidden = tab !== "find";
-  if (tab === "find") nextTarget();
+  setFinding(false);   // a hunt ends when the child leaves; Explore always opens plain
   render();
   if (tab === "explore") { lastSeenKey = "~"; renderSeen([]); }
 }
@@ -812,7 +849,7 @@ function wire() {
   });
   els.startBtn.addEventListener("click", startCamera);
   els.photo.addEventListener("change", (e) => usePhoto(e.target.files[0]));
-  $("toScenes").addEventListener("click", () => $("sceneWrapExplore").scrollIntoView({ behavior: "smooth", block: "start" }));
+  $("toScenes").addEventListener("click", () => $("sceneWrap").scrollIntoView({ behavior: "smooth", block: "start" }));
   els.photo2.addEventListener("change", (e) => usePhoto(e.target.files[0]));
   els.flip.addEventListener("click", () => {
     state.facing = state.facing === "environment" ? "user" : "environment";
@@ -825,6 +862,12 @@ function wire() {
     if (state.target) els.findHint.textContent = hintText(state.target);
   });
   els.skipBtn.addEventListener("click", nextTarget);
+  els.findStart.addEventListener("click", () => {
+    setFinding(true);
+    els.findWord.focus({ preventScroll: true });
+    els.stage.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+  });
+  els.findStop.addEventListener("click", () => { setFinding(false); els.findStart.focus({ preventScroll: true }); });
   els.fcPlay.addEventListener("click", () => state.cardId && play(state.cardId));
   els.zoneBtn.addEventListener("click", () => {
     state.zoneOn = !state.zoneOn;
@@ -891,7 +934,6 @@ async function init() {
   wire();
   renderWords();
   setTab(tabFromHash() || tabIds()[0]);
-  loadModel().catch(() => {}); // start downloading while the child reads the start screen
   setupOffline();
 }
 

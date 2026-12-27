@@ -3,7 +3,7 @@
 Point a camera at everyday objects and hear their names in Amharic. Runs entirely in the browser; no server-side code and no training.
 
 - Explore: hold an object inside the tibeb scan frame; it gets an Amharic label, is spoken aloud and appears on a flashcard with the child's own photo of it
-- Find it: the app says a word, the child finds the object
+- Find it: a button in Explore (camera or an open picture) that turns it round: the app says a word, the child finds the object
 - Play: a hub with a rank card, a challenges board and three games, each a ladder of levels
   (1-3 stars per level, the next opens after a pass, the last one is a boss level). Levels,
   challenges and ranks are all in config.json (`play.levels`, `memory.levels`, `letters.levels`,
@@ -29,9 +29,9 @@ There are no emojis anywhere; icons are SVG files in `web/img/ui/` named in `con
 ## Fixing pronunciation
 
 Open http://localhost:8765/review.html in Chrome, click "Connect project folder" and choose the `web` folder. For each word: play both voices, mark it right or wrong, then either record it yourself (saved to `audio/recorded/`, used instead of the computer voices everywhere) or type a respelling in `say` and rebuild the audio with `scripts/make_audio.py --words <ids>`.
-- Vocabulary: 165 words (the 80 COCO objects plus 85 everyday and Ethiopian ones). Entries with `"review": true` still need a native-speaker check
+- Vocabulary: 170 words (the 80 COCO objects plus everyday and Ethiopian ones), all checked by a native speaker
 
-- Object detection: YOLO-World v2 (small) through ONNX Runtime Web, 165 words from `words.json`; COCO-SSD with TensorFlow.js is kept as a fallback (`detector.engine` in config)
+- Object detection: YOLO-World v2 (small) through ONNX Runtime Web, with its words from `words.json`, downloaded the first time the camera or a photo is used; COCO-SSD with TensorFlow.js is kept as a fallback (`detector.engine` in config)
 - New words for YOLO-World: add them to `words.json` with `"models": ["world"]` (and an optional English `prompt`), then rebuild the model on Kaggle:
 
       KAGGLE=path/to/kaggle .venv/bin/python scripts/kaggle_world.py push
@@ -50,7 +50,7 @@ Open http://localhost:8765. Phones need HTTPS for the camera, so test on a phone
 
 ## Change things without touching code
 
-- `web/words.json`: one entry per object (`id` is the COCO class name, `am`, `tr` transliteration, `en`, `audio` file stem, `emoji`, `tags`, optional `review`). Words tagged `home` appear in the Find it game.
+- `web/words.json`: one entry per object (`id` is the COCO class name, `am`, `tr` transliteration, `en`, `audio` file stem, `image`, `tags`). Words tagged `home` are the ones Find it asks for.
 - `web/config.json`: model paths, GPU backend order, detection thresholds, camera, voices, speech timing, game settings and all on-screen messages. Add a voice by adding an entry to `voices`. `zone` sets the scan frame size, `cards` the flashcard photos, `play` the game.
 
 After adding or editing words, regenerate audio:
@@ -106,7 +106,7 @@ skipped when the device asks for reduced motion.
 
 ## Picture worlds (no camera needed)
 Real photos of places (coffee ceremony, kitchen, living room, street, farm, market, bedroom, classroom)
-on the Explore and Find it tabs. Children tap glowing spots to hear each thing's name (Explore) or
+on the Explore tab. Children tap glowing spots to hear each thing's name (Explore) or
 hear a word and find it in the picture (Find it). A glass magnifier follows the finger.
 
 - Pictures and their objects are in `web/scenes.json`; settings and text in `config.json` → `scenes` / `text`.

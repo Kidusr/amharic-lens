@@ -1,7 +1,7 @@
 "use strict";
 
 // Object detectors with one shared interface:
-//   const d = await Detectors.create(cfg.detector, words)
+//   const d = await Detectors.create(cfg.detector, words, onProgress)   // onProgress(0..1), optional
 //   d.backend                      -> "webgl" | "webgpu" | "wasm" | "cpu"
 //   d.confident                    -> score from which a detection may be named
 //   await d.detect(input, max)     -> [{ class: wordId, score, bbox: [x, y, w, h] }]
@@ -24,14 +24,31 @@ const Detectors = (() => {
     };
   }
 
+  // Read a big file while reporting how much has arrived. Without a usable size
+  // (missing, or the server compresses the file) it just reads it.
+  async function readAll(res, onProgress) {
+    const total = Number(res.headers.get("content-length"));
+    if (!onProgress || !res.body || !total || res.headers.get("content-encoding")) return res.arrayBuffer();
+    const parts = [], reader = res.body.getReader();
+    let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      parts.push(value);
+      got += value.length;
+      onProgress(Math.min(1, got / total));
+    }
+    return new Blob(parts).arrayBuffer();
+  }
+
   // ---------- YOLO-World (ONNX Runtime Web, vocabulary from words.json) ----------
-  async function world(cfg, words) {
+  async function world(cfg, words, onProgress) {
     const w = cfg.world;
     // Must be a full URL: the runtime loads its engine with a dynamic import.
     ort.env.wasm.wasmPaths = new URL(w.wasmDir, location.href).href;
     const [classes, modelBytes] = await Promise.all([
       fetch(w.dir + "classes.json").then((r) => r.json()),
-      fetch(w.dir + w.file).then((r) => { if (!r.ok) throw new Error("model not found"); return r.arrayBuffer(); }),
+      fetch(w.dir + w.file).then((r) => { if (!r.ok) throw new Error("model not found"); return readAll(r, onProgress); }),
     ]);
 
     let session = null, backend = null;
@@ -151,11 +168,11 @@ const Detectors = (() => {
 
   const engines = { coco, world };
   return {
-    async create(cfg, words = []) {
+    async create(cfg, words = [], onProgress) {
       const make = engines[cfg.engine];
       if (!make) throw new Error(`unknown detector engine ${cfg.engine}`);
       for (const src of cfg.scripts?.[cfg.engine] || []) await loadScript(src);
-      return make(cfg, words);
+      return make(cfg, words, onProgress);
     },
   };
 })();
