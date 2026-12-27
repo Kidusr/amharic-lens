@@ -93,7 +93,8 @@ self.addEventListener("fetch", (event) => {
     const fresh = same && r.networkFirst.some((re) => re.test(url.pathname));
     if (fresh || !same) {
       try {
-        const res = await fetch(req);
+        // "no-cache" asks the server whether the file changed, so an update is never mixed with old files.
+        const res = await (same ? fetch(req, { cache: "no-cache" }) : fetch(req));
         if (res.ok || res.type === "opaque") cache.put(key, res.clone());
         return res;
       } catch {
