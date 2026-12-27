@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><style>.t{animation:d 2.6s ease-in-out infinite}.t2{animation:d 2.6s ease-in-out infinite .3s}.t3{animation:d 2.6s ease-in-out infinite .6s}@keyframes d{50%{transform:translateY(-5px)}}</style>
+<g class="t"><rect x="6" y="34" width="26" height="28" rx="6" fill="#fff" stroke="#d6402f" stroke-width="2.5"/><text x="19" y="55" font-size="18" font-weight="800" text-anchor="middle" fill="#2a1f14" font-family="Noto Sans Ethiopic, sans-serif">ሀ</text></g>
+<g class="t2"><rect x="35" y="34" width="26" height="28" rx="6" fill="#fff" stroke="#e9a614" stroke-width="2.5"/><text x="48" y="55" font-size="18" font-weight="800" text-anchor="middle" fill="#2a1f14" font-family="Noto Sans Ethiopic, sans-serif">ለ</text></g>
+<g class="t3"><rect x="64" y="34" width="26" height="28" rx="6" fill="#fff" stroke="#0d6b47" stroke-width="2.5"/><text x="77" y="55" font-size="18" font-weight="800" text-anchor="middle" fill="#2a1f14" font-family="Noto Sans Ethiopic, sans-serif">ሐ</text></g>
+<path d="M14 74h68" stroke="#e9a614" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/></svg>

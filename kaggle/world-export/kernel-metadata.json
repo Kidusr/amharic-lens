@@ -1,0 +1,13 @@
+{
+  "id": "kidusteshome/amharic-lens-world-export",
+  "title": "amharic-lens-world-export",
+  "code_file": "export.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>For parents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Noto+Sans+Ethiopic:wght@400;600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/ui/app-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="parents.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-t="skipToMain"></a>
+  <!-- All visible text comes from config.json (data-t = key in cfg.text). -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="logo" aria-hidden="true"><span lang="am">አ</span></span>
+        <span class="brand-text"><b data-t="parentsTitle"></b><span data-t="reviewBack"></span></span>
+      </a>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <section class="intro"><div><h1 data-t="parentsTitle"></h1><p class="lede" data-t="parentsIntro"></p></div></section>
+    <ul class="p-stats" id="stats"></ul>
+    <section class="p-block lg-panel">
+      <h2 data-t="pCalendar"></h2>
+      <div class="p-cal" id="calendar"></div>
+      <p class="p-legend"><span class="dot played"></span><span data-t="pPlayed"></span><span class="dot practised"></span><span data-t="pPractised"></span></p>
+    </section>
+    <section class="p-block lg-panel">
+      <h2 data-t="pWordsTitle"></h2>
+      <p class="hint" data-t="pWordsHint"></p>
+      <div id="strength"></div>
+    </section>
+    <div class="p-two">
+      <section class="p-block lg-panel"><h2 data-t="pGamesTitle"></h2><ul class="p-bars" id="games"></ul></section>
+      <section class="p-block lg-panel"><h2 data-t="pAlbumsTitle"></h2><ul class="p-bars" id="albums"></ul></section>
+    </div>
+  </main>
+  <script src="parents.js"></script>
+  <script src="liquid.js"></script>
+</body>
+</html>

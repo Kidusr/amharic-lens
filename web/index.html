@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Amharic Lens</title>
+  <meta name="description" content="Point your camera at things and learn their names in Amharic.">
+  <meta name="theme-color" content="#fbf6ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14100c" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Noto+Sans+Ethiopic:wght@400;600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/ui/app-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/ui/app-icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-t="skipToMain"></a>
+  <!-- All visible text is filled from config.json (data-t = key in cfg.text). -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#" aria-label="Amharic Lens">
+        <span class="logo" aria-hidden="true"><span lang="am">አ</span></span>
+        <span class="brand-text">
+          <b data-t="brandEn"></b>
+          <span lang="am" data-t="brandAm"></span>
+        </span>
+      </a>
+
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="explore" aria-selected="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <span data-t="tabExplore"></span>
+        </button>
+        <button role="tab" data-tab="find" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+          <span data-t="tabFind"></span>
+        </button>
+        <button role="tab" data-tab="play" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="17" cy="7" r="3"/><path d="M7 12.5a2 2 0 0 1 2-2"/></svg>
+          <span data-t="tabPlay"></span>
+        </button>
+        <button role="tab" data-tab="fidel" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>
+          <span lang="am" data-t="tabFidel"></span>
+        </button>
+        <button role="tab" data-tab="words" aria-selected="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M9 9h6M9 13h4"/></svg>
+          <span data-t="tabWords"></span>
+          <span id="wordCount" class="count">0</span>
+        </button>
+      </nav>
+
+      <div class="top-actions">
+        <span class="stars" data-t-title="starsTitle"><img class="icon" src="img/ui/star.svg" alt=""> <span id="starCount">0</span></span>
+        <div class="theme" role="radiogroup" data-t-label="theme" id="themeSwitch">
+          <button type="button" role="radio" data-theme-choice="auto" data-t="themeAuto"></button>
+          <button type="button" role="radio" data-theme-choice="light" data-t="themeLight"></button>
+          <button type="button" role="radio" data-theme-choice="dark" data-t="themeDark"></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main" tabindex="-1">
+    <section class="intro">
+      <div>
+        <p class="eyebrow" id="tabEyebrow"></p>
+        <h1 id="tabTitle"></h1>
+        <p class="lede" id="tabSub"></p>
+      </div>
+      <div class="controls">
+        <label class="field">
+          <span id="voiceLabel" data-t="voice"></span>
+          <select id="voiceSelect"></select>
+        </label>
+        <label class="switch">
+          <input id="slowToggle" type="checkbox">
+          <span class="track" aria-hidden="true"></span>
+          <span id="slowLabel" data-t="slow"></span>
+        </label>
+      </div>
+    </section>
+
+    <div class="view-row" id="viewRow">
+      <!-- Camera stage shared by Explore and Find it.
+           The video plays on its own layer; the canvas on top only draws boxes. -->
+      <section id="stage" class="stage">
+        <video id="video" playsinline muted></video>
+        <canvas id="view" data-t-label="cameraLabel"></canvas>
+        <div id="zone" class="zone" hidden><span id="zoneLabel" class="zone-label" lang="am"></span></div>
+        <span id="stats" class="stats" hidden></span>
+
+        <div id="startPanel" class="overlay">
+          <div class="overlay-card">
+            <span class="overlay-badge" data-t="startBadge"></span>
+            <p class="overlay-am" lang="am" data-t="startAm"></p>
+            <p class="overlay-en" data-t="startText"></p>
+            <button id="startBtn" class="btn btn-gold btn-lg" data-t="startCamera"></button>
+            <span class="overlay-or" data-t="startOr"></span>
+            <div class="overlay-alts">
+              <label class="btn btn-on-dark">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg>
+                <span data-t="usePhoto"></span>
+                <input id="photoInput" type="file" accept="image/*" hidden>
+              </label>
+              <button id="toScenes" class="btn btn-on-dark" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M10 20v-5h4v5"/></svg>
+                <span data-t="exploreScenes"></span>
+              </button>
+            </div>
+            <p id="startMsg" class="msg" role="status"></p>
+          </div>
+        </div>
+
+        <div id="findBanner" class="find-banner" hidden>
+          <span class="find-label" data-t="findA"></span>
+          <button id="findWord" class="find-word" lang="am" data-t-title="hearAgain"></button>
+          <span id="findHint" class="find-hint"></span>
+        </div>
+
+        <div id="celebrate" class="celebrate" hidden>
+          <span lang="am" data-t="wellDoneAm"></span>
+          <small data-t="wellDone"></small>
+        </div>
+
+        <div class="stage-tools" id="stageTools" hidden>
+          <button id="zoneBtn" class="tool" type="button" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5h4M16 5h4v4M20 15v4h-4M8 19H4v-4"/></svg>
+          </button>
+          <button id="flipBtn" class="tool" type="button" data-t-label="switchCamera">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>
+          </button>
+          <label class="tool" data-t-label="usePhoto">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg>
+            <input id="photoInput2" type="file" accept="image/*" hidden>
+          </label>
+        </div>
+      </section>
+
+      <!-- Flashcard for the main object in view -->
+      <aside id="flashcard" class="flashcard" aria-live="polite">
+        <div class="fc-inner" id="fcInner">
+          <div class="fc-pic" id="fcPic"></div>
+          <div class="fc-body">
+            <span class="fc-kicker" data-t="cardKicker"></span>
+            <div class="fc-am" id="fcAm" lang="am"></div>
+            <div class="fc-tr" id="fcTr"></div>
+            <div class="fc-en" id="fcEn"></div>
+          </div>
+          <button id="fcPlay" class="fc-play" type="button" data-t-label="fcPlayLabel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+          </button>
+          <div id="fcEmpty" class="fc-empty">
+            <p class="fc-empty-title" data-t="cardEmpty"></p>
+            <ol class="fc-steps">
+              <li data-t="cardStep1"></li>
+              <li data-t="cardStep2"></li>
+              <li data-t="cardStep3"></li>
+            </ol>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Picture worlds: explore real photos with a finger, no camera needed (scenes.js) -->
+    <div class="scene-view" id="sceneView" hidden></div>
+    <section class="scene-strip" id="sceneWrapExplore" hidden>
+      <div class="panel-head"><h2 data-t="scenesTitle"></h2><p class="hint" data-t="scenesSub"></p></div>
+      <ul class="scene-cards" id="sceneStripExplore"></ul>
+    </section>
+    <section class="scene-strip" id="sceneWrapFind" hidden>
+      <div class="panel-head"><h2 data-t="scenesFindTitle"></h2><p class="hint" data-t="scenesFindSub"></p></div>
+      <ul class="scene-cards" id="sceneStripFind"></ul>
+    </section>
+
+    <section id="explorePanel" class="panel">
+      <div class="panel-head">
+        <h2 data-t="inViewTitle"></h2>
+        <p class="hint" id="exploreHint"></p>
+      </div>
+      <ul id="seenList" class="cards"></ul>
+    </section>
+
+    <section id="findPanel" class="panel" hidden>
+      <div class="row">
+        <button id="hintBtn" class="btn btn-ghost"></button>
+        <button id="skipBtn" class="btn btn-ghost" data-t="skip"></button>
+      </div>
+      <p class="hint" data-t="findHelp"></p>
+    </section>
+
+    <section id="playPanel" class="panel" hidden>
+      <!-- Game hub: rank, challenges and one card per game in cfg.games (built by games.js) -->
+      <div id="gameMenu">
+        <div class="hub-daily">
+          <div class="practice-card" id="practiceCard"></div>
+          <div class="practice-card wotd-card" id="wotdCard" hidden></div>
+        </div>
+        <div class="rank-card" id="rankCard"></div>
+        <div class="panel-head"><h2 data-t="gamesTitle"></h2></div>
+        <ul class="game-cards" id="gameCards"></ul>
+        <div class="panel-head"><h2 data-t="challengesTitle"></h2></div>
+        <ul class="challenges" id="challenges"></ul>
+      </div>
+      <button id="backToGames" class="btn btn-ghost back" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+        <span id="backLabel" data-t="backToGames"></span>
+      </button>
+      <!-- Level map for the chosen game -->
+      <div class="board level-map" id="levelMap" hidden></div>
+      <!-- Memory Match and Letter Builder boards are built by games.js -->
+      <div class="game board" id="memory" hidden></div>
+      <div class="game board" id="letters" hidden></div>
+      <div class="game board practice" id="practice" hidden></div>
+      <div class="game" id="game" hidden>
+        <div class="game-hud">
+          <button id="gameSay" class="say" type="button" data-t-label="hearAgain">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+          </button>
+          <span id="gameRound" class="game-pill"></span>
+          <span id="gameLives" class="game-pill lives" hidden></span>
+          <span id="gameScore" class="game-pill game-score"></span>
+        </div>
+        <div class="bubbles" id="bubbles"></div>
+        <div class="game-msg" id="gameMsg" hidden></div>
+      </div>
+    </section>
+
+    <section id="fidelPanel" class="panel" hidden>
+      <div class="panel-head"><h2 lang="am" data-t="tabFidel"></h2><p class="hint" id="fidelCount"></p></div>
+      <ol class="fidel-grid" id="fidelGrid"></ol>
+    </section>
+
+    <section id="wordsPanel" class="panel" hidden>
+      <div class="panel-head"><h2 data-t="stickerTitle"></h2><p class="hint" id="albumNote"></p></div>
+      <div class="albums" id="albums" role="tablist"></div>
+      <div class="empty-card" id="wordsEmpty">
+        <ul class="empty-stickers" id="wordsEmptyStickers" aria-hidden="true"></ul>
+        <h3 data-t="wordsEmptyTitle"></h3>
+        <p data-t="wordsEmpty"></p>
+        <div class="row">
+          <button class="btn btn-gold" type="button" data-go-tab="explore" data-t="wordsEmptyExplore"></button>
+          <button class="btn btn-ghost" type="button" data-go-tab="play" data-t="wordsEmptyPlay"></button>
+        </div>
+      </div>
+      <ul id="wordGrid" class="cards grid"></ul>
+      <button id="resetBtn" class="btn btn-ghost danger" hidden data-t="resetWords"></button>
+    </section>
+    <footer class="site-foot">
+      <button id="installBtn" class="btn btn-ghost" type="button" hidden data-t="installApp"></button>
+      <span class="foot-links"><a href="parents.html" data-t="parentsLink"></a><a href="credits.html" data-t="photoCredits"></a></span>
+    </footer>
+  </main>
+  <!-- The letter sheet of the ፊደል tab (filled by fidel.js) -->
+  <div class="fidel-sheet lg-panel" id="fidelSheet" hidden></div>
+
+  <script src="detectors.js"></script>
+  <script src="confetti.js"></script>
+  <script src="app.js"></script>
+  <script src="games.js"></script>
+  <script src="practice.js"></script>
+  <script src="fidel.js"></script>
+  <script src="scenes.js"></script>
+  <script src="wotd.js"></script>
+  <script src="motion.js"></script>
+  <script src="liquid.js"></script>
+</body>
+</html>

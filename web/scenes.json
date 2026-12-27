@@ -1,0 +1,664 @@
+{
+ "scenes": [
+  {
+   "id": "coffee",
+   "am": "ቡና ማፍላት",
+   "en": "Coffee ceremony",
+   "file": "File:Coffee ceremony.jpg",
+   "image": "img/scenes/coffee.webp",
+   "credit": {
+    "file": "File:Coffee ceremony.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Coffee_ceremony.jpg",
+    "artist": "Hans van der Splinter",
+    "license": "CC BY-SA 2.5"
+   },
+   "skip": [
+    "book"
+   ],
+   "objects": [
+    {
+     "word": "person",
+     "score": 0.575,
+     "box": [
+      0.3971,
+      0.0109,
+      0.501,
+      0.7722
+     ]
+    },
+    {
+     "word": "bowl",
+     "score": 0.341,
+     "box": [
+      0.0919,
+      0.8005,
+      0.2295,
+      0.1956
+     ]
+    },
+    {
+     "word": "necklace",
+     "score": 0.337,
+     "box": [
+      0.7015,
+      0.1629,
+      0.0827,
+      0.1458
+     ]
+    },
+    {
+     "word": "cup",
+     "score": 0.313,
+     "box": [
+      0.7864,
+      0.8363,
+      0.0697,
+      0.0991
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kitchen",
+   "am": "ኩሽና",
+   "en": "Kitchen",
+   "file": "File:Newly renovated kitchen with cabinets refrigerator stove and hardwood floor.jpg",
+   "image": "img/scenes/kitchen.webp",
+   "credit": {
+    "file": "File:Newly renovated kitchen with cabinets refrigerator stove and hardwood floor.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Newly_renovated_kitchen_with_cabinets_refrigerator_stove_and_hardwood_floor.jpg",
+    "artist": "Tomwsulcer",
+    "license": "CC0"
+   },
+   "objects": [
+    {
+     "word": "microwave",
+     "score": 0.869,
+     "box": [
+      0.5872,
+      0.2347,
+      0.2006,
+      0.135
+     ]
+    },
+    {
+     "word": "refrigerator",
+     "score": 0.818,
+     "box": [
+      0.0718,
+      0.2027,
+      0.3985,
+      0.3665
+     ]
+    },
+    {
+     "word": "oven",
+     "score": 0.58,
+     "box": [
+      0.5494,
+      0.4122,
+      0.2776,
+      0.1578
+     ]
+    }
+   ]
+  },
+  {
+   "id": "living",
+   "am": "ሳሎን",
+   "en": "Living room",
+   "file": "File:Sittingroom-edit1.jpg",
+   "image": "img/scenes/living.webp",
+   "credit": {
+    "file": "File:Sittingroom-edit1.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Sittingroom-edit1.jpg",
+    "artist": "The original uploader was Mruk20 at English Wikipedia.. Image rotated, cropped, and enhanced by DWaterson",
+    "license": "CC BY-SA 3.0"
+   },
+   "objects": [
+    {
+     "word": "dining table",
+     "score": 0.746,
+     "box": [
+      0.4288,
+      0.5411,
+      0.2719,
+      0.3356
+     ]
+    },
+    {
+     "word": "couch",
+     "score": 0.631,
+     "box": [
+      0.2989,
+      0.4195,
+      0.4282,
+      0.2477
+     ]
+    },
+    {
+     "word": "carpet",
+     "score": 0.576,
+     "box": [
+      0.3593,
+      0.6602,
+      0.6394,
+      0.3378
+     ]
+    },
+    {
+     "word": "person",
+     "score": 0.464,
+     "box": [
+      0.509,
+      0.3582,
+      0.2127,
+      0.1936
+     ]
+    },
+    {
+     "word": "shoe",
+     "score": 0.33,
+     "box": [
+      0.3324,
+      0.4476,
+      0.0804,
+      0.0945
+     ]
+    },
+    {
+     "word": "lamp",
+     "score": 0.404,
+     "box": [
+      0.5964,
+      0.2706,
+      0.0671,
+      0.1487
+     ]
+    },
+    {
+     "word": "box",
+     "score": 0.358,
+     "box": [
+      0.7822,
+      0.4975,
+      0.0463,
+      0.0723
+     ]
+    }
+   ]
+  },
+  {
+   "id": "living2",
+   "am": "ሳሎን",
+   "en": "Living room",
+   "file": "File:Soviet-era Estonian room in a museum.jpg",
+   "image": "img/scenes/living2.webp",
+   "credit": {
+    "file": "File:Soviet-era Estonian room in a museum.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Soviet-era_Estonian_room_in_a_museum.jpg",
+    "artist": "JIP",
+    "license": "CC BY-SA 4.0"
+   },
+   "objects": [
+    {
+     "word": "tv",
+     "score": 0.828,
+     "box": [
+      0.5814,
+      0.599,
+      0.1578,
+      0.1632
+     ]
+    },
+    {
+     "word": "dining table",
+     "score": 0.478,
+     "box": [
+      0.4286,
+      0.8417,
+      0.2557,
+      0.157
+     ]
+    },
+    {
+     "word": "vase",
+     "score": 0.601,
+     "box": [
+      0.1587,
+      0.659,
+      0.0389,
+      0.1002
+     ]
+    },
+    {
+     "word": "lamp",
+     "score": 0.431,
+     "box": [
+      0.426,
+      0.0697,
+      0.1449,
+      0.2523
+     ]
+    }
+   ]
+  },
+  {
+   "id": "street",
+   "am": "መንገድ",
+   "en": "Street",
+   "file": "File:ET Addis asv2018-01 img01 Meskel Square.jpg",
+   "image": "img/scenes/street.webp",
+   "credit": {
+    "file": "File:ET Addis asv2018-01 img01 Meskel Square.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:ET_Addis_asv2018-01_img01_Meskel_Square.jpg",
+    "artist": "A.Savin",
+    "license": "FAL"
+   },
+   "skip": [
+    "train"
+   ],
+   "rename": {
+    "bus": "train"
+   },
+   "objects": [
+    {
+     "word": "taxi",
+     "score": 0.638,
+     "box": [
+      0.7547,
+      0.6325,
+      0.2027,
+      0.1196
+     ]
+    },
+    {
+     "word": "road",
+     "score": 0.397,
+     "box": [
+      0.0001,
+      0.6629,
+      0.5703,
+      0.332
+     ]
+    },
+    {
+     "word": "house",
+     "score": 0.42,
+     "box": [
+      0.1627,
+      0.3234,
+      0.085,
+      0.1513
+     ]
+    },
+    {
+     "word": "train",
+     "score": 0.612,
+     "box": [
+      0.4286,
+      0.4563,
+      0.1084,
+      0.0672
+     ]
+    }
+   ]
+  },
+  {
+   "id": "street2",
+   "am": "መንገድ",
+   "en": "Street",
+   "file": "File:Ethiopian Television.JPG",
+   "image": "img/scenes/street2.webp",
+   "credit": {
+    "file": "File:Ethiopian Television.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Ethiopian_Television.JPG",
+    "artist": "Vob08",
+    "license": "CC BY-SA 3.0"
+   },
+   "skip": [
+    "clock"
+   ],
+   "objects": [
+    {
+     "word": "car",
+     "score": 0.664,
+     "box": [
+      0.5924,
+      0.82,
+      0.3384,
+      0.1594
+     ]
+    },
+    {
+     "word": "truck",
+     "score": 0.663,
+     "box": [
+      0.0007,
+      0.7526,
+      0.5614,
+      0.2395
+     ]
+    },
+    {
+     "word": "wheel",
+     "score": 0.462,
+     "box": [
+      0.4262,
+      0.9005,
+      0.0842,
+      0.089
+     ]
+    },
+    {
+     "word": "house",
+     "score": 0.321,
+     "box": [
+      0,
+      0.4884,
+      0.1177,
+      0.083
+     ]
+    },
+    {
+     "word": "taxi",
+     "score": 0.338,
+     "box": [
+      0.726,
+      0.8015,
+      0.223,
+      0.1369
+     ]
+    }
+   ]
+  },
+  {
+   "id": "farm",
+   "am": "እርሻ",
+   "en": "Farm",
+   "file": "File:ILRI, Stevie Mann - Ploughing with cattle in southwestern Ethiopia.jpg",
+   "image": "img/scenes/farm.webp",
+   "credit": {
+    "file": "File:ILRI, Stevie Mann - Ploughing with cattle in southwestern Ethiopia.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:ILRI,_Stevie_Mann_-_Ploughing_with_cattle_in_southwestern_Ethiopia.jpg",
+    "artist": "Photo: ILRI/Stevie Mann",
+    "license": "CC BY 2.0"
+   },
+   "skip": [
+    "baseball bat"
+   ],
+   "objects": [
+    {
+     "word": "person",
+     "score": 0.613,
+     "box": [
+      0.6437,
+      0.0118,
+      0.2937,
+      0.5554
+     ]
+    },
+    {
+     "word": "cow",
+     "score": 0.48,
+     "box": [
+      0.153,
+      0.5925,
+      0.2019,
+      0.3088
+     ]
+    },
+    {
+     "word": "trousers",
+     "score": 0.344,
+     "box": [
+      0.474,
+      0.6699,
+      0.0574,
+      0.1155
+     ]
+    },
+    {
+     "word": "tree",
+     "score": 0.336,
+     "box": [
+      0.5044,
+      0.4294,
+      0.109,
+      0.2488
+     ]
+    }
+   ]
+  },
+  {
+   "id": "farm3",
+   "am": "እርሻ",
+   "en": "Farm",
+   "file": "File:Harvesting beans (5762966966).jpg",
+   "image": "img/scenes/farm3.webp",
+   "credit": {
+    "file": "File:Harvesting beans (5762966966).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Harvesting_beans_(5762966966).jpg",
+    "artist": "USAID Africa Bureau",
+    "license": "Public domain"
+   },
+   "objects": [
+    {
+     "word": "basket",
+     "score": 0.753,
+     "box": [
+      0.4732,
+      0.4229,
+      0.295,
+      0.2628
+     ]
+    },
+    {
+     "word": "hat",
+     "score": 0.418,
+     "box": [
+      0.5586,
+      0.6681,
+      0.1556,
+      0.1051
+     ]
+    },
+    {
+     "word": "person",
+     "score": 0.399,
+     "box": [
+      0.5486,
+      0.432,
+      0.3,
+      0.5653
+     ]
+    }
+   ]
+  },
+  {
+   "id": "market",
+   "am": "ገበያ",
+   "en": "Market",
+   "file": "File:Copenhagen Torvehallerne (30267894558).jpg",
+   "image": "img/scenes/market.webp",
+   "credit": {
+    "file": "File:Copenhagen Torvehallerne (30267894558).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Copenhagen_Torvehallerne_(30267894558).jpg",
+    "artist": "Jorge Franganillo",
+    "license": "CC BY 2.0"
+   },
+   "skip": [
+    "clock",
+    "carpet"
+   ],
+   "objects": [
+    {
+     "word": "box",
+     "score": 0.341,
+     "box": [
+      0.6958,
+      0.7326,
+      0.0711,
+      0.103
+     ]
+    },
+    {
+     "word": "basket",
+     "score": 0.388,
+     "box": [
+      0.7143,
+      0.8033,
+      0.0776,
+      0.0877
+     ]
+    },
+    {
+     "word": "person",
+     "score": 0.393,
+     "box": [
+      0.7349,
+      0.3658,
+      0.0775,
+      0.1838
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bedroom",
+   "am": "መኝታ ቤት",
+   "en": "Bedroom",
+   "file": "File:Bed in hotel room 5.jpg",
+   "image": "img/scenes/bedroom.webp",
+   "credit": {
+    "file": "File:Bed in hotel room 5.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bed_in_hotel_room_5.jpg",
+    "artist": "Kurt Kaiser",
+    "license": "CC0"
+   },
+   "skip": [
+    "mirror",
+    "dining table",
+    "carpet",
+    "cell phone"
+   ],
+   "objects": [
+    {
+     "word": "lamp",
+     "score": 0.719,
+     "box": [
+      0.7355,
+      0.4298,
+      0.1137,
+      0.2074
+     ]
+    },
+    {
+     "word": "bed",
+     "score": 0.808,
+     "box": [
+      0.1218,
+      0.4438,
+      0.4492,
+      0.5225
+     ]
+    },
+    {
+     "word": "pillow",
+     "score": 0.387,
+     "box": [
+      0.5331,
+      0.4159,
+      0.0381,
+      0.1486
+     ]
+    },
+    {
+     "word": "chair",
+     "score": 0.503,
+     "box": [
+      0.679,
+      0.6784,
+      0.3206,
+      0.3198
+     ]
+    }
+   ]
+  },
+  {
+   "id": "classroom",
+   "am": "የመማሪያ ክፍል",
+   "en": "Classroom",
+   "file": "File:Elementary classroom in Alaska.jpg",
+   "image": "img/scenes/classroom.webp",
+   "credit": {
+    "file": "File:Elementary classroom in Alaska.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Elementary_classroom_in_Alaska.jpg",
+    "artist": "Liz",
+    "license": "CC BY 2.0"
+   },
+   "objects": [
+    {
+     "word": "tv",
+     "score": 0.674,
+     "box": [
+      0.2311,
+      0.2619,
+      0.0707,
+      0.0807
+     ]
+    },
+    {
+     "word": "dining table",
+     "score": 0.571,
+     "box": [
+      0.5945,
+      0.6445,
+      0.3374,
+      0.3175
+     ]
+    },
+    {
+     "word": "chair",
+     "score": 0.435,
+     "box": [
+      0.7354,
+      0.7375,
+      0.1299,
+      0.2574
+     ]
+    },
+    {
+     "word": "basket",
+     "score": 0.345,
+     "box": [
+      0.7604,
+      0.64,
+      0.0726,
+      0.0675
+     ]
+    },
+    {
+     "word": "shelf",
+     "score": 0.326,
+     "box": [
+      0.1723,
+      0.4083,
+      0.1393,
+      0.1485
+     ]
+    },
+    {
+     "word": "box",
+     "score": 0.333,
+     "box": [
+      0.7916,
+      0.5439,
+      0.0866,
+      0.1191
+     ]
+    }
+   ]
+  }
+ ]
+}

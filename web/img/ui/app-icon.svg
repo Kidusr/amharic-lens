@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><pattern id="t" width="48" height="48" patternUnits="userSpaceOnUse"><rect width="48" height="48" fill="#fff6e4"/><path d="M0 0h24v24H0z" fill="#0d6b47"/><path d="M24 0h24v24H24z" fill="#e9a614"/><path d="M0 24h24v24H0z" fill="#c2412d"/></pattern></defs>
+<rect width="512" height="512" rx="112" fill="url(#t)"/><rect x="40" y="40" width="432" height="432" rx="84" fill="#0d6b47"/>
+<text x="256" y="345" font-size="270" font-weight="800" text-anchor="middle" fill="#fff" font-family="Noto Sans Ethiopic, Nyala, sans-serif">አ</text></svg>

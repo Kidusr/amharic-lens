@@ -1,0 +1,37 @@
+/* Parents page. Uses the tokens and glass from style.css. */
+.p-stats { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.p-stat { display: grid; gap: 2px; padding: 14px 16px; border-radius: var(--r); border: 1px solid transparent; }
+.p-stat .icon { width: 30px; height: 30px; margin-bottom: 4px; }
+.p-label { color: var(--muted); font-weight: 800; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.p-stat b { font-family: var(--display); font-size: 1.9rem; line-height: 1.1; }
+.p-stat b[lang="am"] { font-family: var(--am); }
+.p-sub { color: var(--muted); font-size: 0.85rem; font-weight: 700; min-height: 1.2em; }
+.p-block { padding: 16px 18px; border-radius: var(--r-lg); border: 1px solid transparent; margin-bottom: 16px; }
+.p-block h2 { margin: 0 0 10px; font-family: var(--display); font-size: 1.3rem; }
+.p-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; max-width: 420px; }
+.p-day { display: grid; place-items: center; aspect-ratio: 1; border-radius: 12px; font-weight: 800; font-size: 0.85rem; color: var(--muted); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.p-day.played { background: color-mix(in srgb, var(--accent) 75%, transparent); color: var(--accent-ink); }
+.p-day.practised { box-shadow: inset 0 0 0 3px var(--gold); }
+.p-legend { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; color: var(--muted); font-weight: 700; font-size: 0.85rem; margin: 12px 0 0; }
+.dot { width: 16px; height: 16px; border-radius: 5px; display: inline-block; }
+.dot.played { background: color-mix(in srgb, var(--accent) 75%, transparent); }
+.dot.practised { box-shadow: inset 0 0 0 3px var(--gold); margin-left: 8px; }
+.p-group { margin-top: 14px; }
+.p-group h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 1rem; }
+.p-count { min-width: 1.8em; padding: 0 8px; border-radius: 999px; text-align: center; font-size: 0.85rem; background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.p-group.pStrong .p-count { background: var(--accent); color: var(--accent-ink); }
+.p-group.pWeak .p-count { background: var(--red); color: #fff; }
+.p-group.pLearning .p-count { background: var(--gold); color: var(--gold-ink); }
+.p-words { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.p-word { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--surface) 70%, transparent); color: var(--ink); }
+.p-word img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+.p-word b { font-family: var(--am); }
+.p-word span { color: var(--muted); font-size: 0.85rem; font-weight: 700; }
+.p-two { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.p-two .p-block { margin-bottom: 0; }
+.p-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.p-bar { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
+.p-art { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; }
+.p-bar-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.p-bar-top b { font-family: var(--am), var(--en); }
+.p-bar-top span { color: var(--muted); font-size: 0.85rem; font-weight: 700; text-align: right; }

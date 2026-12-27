@@ -1,0 +1,1142 @@
+{
+  "words": "words.json",
+  "detector": {
+    "base": "mobilenet_v2",
+    "modelUrl": "model/model.json",
+    "minScore": 0.55,
+    "maxObjects": 10,
+    "photoMaxObjects": 20,
+    "intervalMs": 60,
+    "backends": [
+      "webgl",
+      "webgpu",
+      "cpu"
+    ],
+    "showStats": true,
+    "engine": "world",
+    "world": {
+      "weights": "yolov8s-worldv2.pt",
+      "imgsz": 480,
+      "opset": 17,
+      "dir": "model/world/",
+      "file": "yolo-world.onnx",
+      "providers": [
+        "webgpu",
+        "wasm"
+      ],
+      "wasmDir": "vendor/ort/",
+      "iou": 0.45,
+      "minScore": 0.3,
+      "kaggleKernel": "amharic-lens-world-export",
+      "confidentScore": 0.5,
+      "subtypes": {
+        "enabled": false,
+        "minScore": 0.5,
+        "margin": 0.2
+      }
+    },
+    "confidentScore": 0.65,
+    "scripts": {
+      "coco": [
+        "vendor/tf.min.js",
+        "vendor/tf-backend-webgpu.min.js",
+        "vendor/coco-ssd.min.js"
+      ],
+      "world": [
+        "vendor/ort/ort.webgpu.min.js"
+      ]
+    }
+  },
+  "camera": {
+    "facing": "environment",
+    "width": 960,
+    "height": 720
+  },
+  "speech": {
+    "repeatMs": 6000,
+    "gapMs": 1400,
+    "slowRate": 0.75,
+    "stableFrames": 4
+  },
+  "game": {
+    "tag": "home",
+    "framesToWin": 3,
+    "celebrateMs": 2200
+  },
+  "storagePrefix": "al.",
+  "text": {
+    "loadingModel": "Loading the object finder (first time takes a minute)...",
+    "modelFailed": "Could not load the object finder. Check your connection and try again.",
+    "noCamera": "This browser cannot open the camera here. Try a photo instead.",
+    "cameraDenied": "Camera permission was refused. Allow it in the browser settings, or use a photo.",
+    "cameraFailed": "Could not open the camera. Try a photo instead.",
+    "exploreFound": "Tap a word to hear it again.",
+    "exploreEmpty": "Point the camera at a cup, a chair, a book, a banana...",
+    "showEnglish": "Show English",
+    "hideEnglish": "Hide English",
+    "playLabel": "Play {en} in Amharic",
+    "confirmReset": "Clear all your words and stars?",
+    "voice": "Voice",
+    "slow": "Slow",
+    "statsGpu": "GPU",
+    "statsCpu": "CPU (slow)",
+    "cardEmpty": "Your flashcard shows up here",
+    "wotdKicker": "Word of the day",
+    "wotdHearBtn": "Hear it",
+    "wotdHear": "Hear the word: {word}",
+    "wotdLettersLabel": "The letters of the word. Tap each one to hear it.",
+    "wotdStart": "Tap the picture or Hear it, then tap each letter.",
+    "wotdProgress": "{n} of {total} letters heard",
+    "wotdDone": "In your sticker book. A new word comes tomorrow.",
+    "startOr": "or, without the camera",
+    "cardStep1": "Start the camera, or open a picture world.",
+    "cardStep2": "Hold one thing inside the frame.",
+    "cardStep3": "Hear its Amharic name, then tap to hear it again.",
+    "wordsEmptyTitle": "Your sticker book is empty, for now",
+    "wordsEmptyExplore": "Start exploring",
+    "wordsEmptyPlay": "Play a game",
+    "playUsesCollected": "Using the {n} words you found.",
+    "playUsesStarter": "Using starter words. Find more with the camera!",
+    "round": "Round {n}/{total}",
+    "score": "{n}",
+    "playAgain": "Play again",
+    "tryAgain": "Listen again...",
+    "zoneLabel": "እዚህ አሳይ · Show it here",
+    "zoneToggle": "Scan frame on or off",
+    "brandEn": "Amharic Lens",
+    "skipToMain": "Skip to the main content",
+    "appHeading": "Amharic Lens: point, hear and learn Amharic words",
+    "fcPlayLabel": "Hear this word",
+    "reviewFilterLabel": "Show words",
+    "brandAm": "ይህ ምንድን ነው?",
+    "tabExplore": "Explore",
+    "tabFind": "Find it",
+    "tabPlay": "Play",
+    "tabWords": "My words",
+    "tabFidel": "ፊደል",
+    "starsTitle": "Stars earned",
+    "theme": "Colour theme",
+    "themeAuto": "Auto",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "exploreEyebrow": "",
+    "exploreTitle": "",
+    "exploreSub": "Hold something inside the frame and hear its name in Amharic.",
+    "findEyebrow": "ፈልግ",
+    "findTitle": "Can you find it?",
+    "findSub": "Listen to the word, then show that object to the camera.",
+    "playEyebrow": "ጨዋታ",
+    "playTitleHead": "Games",
+    "playSub": "Climb the levels, beat the boss levels and finish challenges to earn stars and new ranks.",
+    "fidelEyebrow": "ፊደል",
+    "fidelTitle": "The Amharic alphabet",
+    "fidelSub": "Tap a letter to hear it. Tap the speaker at the start of a row to hear the whole family.",
+    "fidelWords": "Words that start with {ch}",
+    "fidelNoWords": "No words in the app start with {ch} yet.",
+    "fidelPlayRow": "Hear the {ch} family",
+    "fidelClose": "Close",
+    "fidelHeard": "{n} of {total} letters heard",
+    "chFidel": "Hear {goal} whole letter families",
+    "wordsEyebrow": "የኔ ቃላት",
+    "wordsTitle": "Your word collection",
+    "wordsSub": "Every word you discover, with a photo of each one.",
+    "cameraLabel": "Camera view with Amharic labels",
+    "startBadge": "Amharic Lens",
+    "startAm": "እንጀምር!",
+    "startText": "Point the camera at things around you to hear their Amharic names.",
+    "startCamera": "Start camera",
+    "usePhoto": "Use a photo",
+    "findA": "Find a",
+    "hearAgain": "Hear it again",
+    "wellDoneAm": "ጎበዝ!",
+    "wellDone": "Well done!",
+    "switchCamera": "Switch camera",
+    "cardKicker": "Flashcard",
+    "inViewTitle": "In view now",
+    "skip": "Skip",
+    "findHelp": "Point the camera at the object. Hold it still for a moment.",
+    "wordsEmpty": "Find things with the camera, in a picture world or in a game. Every new word becomes a sticker in this book.",
+    "resetWords": "Clear my words",
+    "unsure": "?",
+    "holdStill": "Hold it still…",
+    "playUsesMixed": "Using your {n} words plus {m} starter words.",
+    "gamesTitle": "Choose a game",
+    "gameBubbleName": "Bubble Pop",
+    "gameBubbleDesc": "Hear a word, pop the right bubble.",
+    "gameBubbleSkill": "Listening",
+    "gameMemoryName": "Memory Match",
+    "gameMemoryDesc": "Flip cards to pair each picture with its Amharic word.",
+    "gameMemorySkill": "Reading",
+    "gameLettersName": "Letter Builder",
+    "gameLettersDesc": "Build the word from ፊደል letter tiles.",
+    "gameLettersSkill": "Spelling",
+    "backToGames": "All games",
+    "moves": "Moves {n}",
+    "lettersPrompt": "Tap the letters in order",
+    "stickerTitle": "Sticker book",
+    "albumProgress": "{found}/{total}",
+    "albumAll": "All",
+    "albumDone": "Album complete!",
+    "lockedSticker": "Not found yet",
+    "badge": "Badge",
+    "reviewTitle": "Pronunciation review",
+    "reviewIntro": "Listen to each word. Mark it right or wrong. For a wrong one, record it yourself (best) or type a respelling the computer voice reads better.",
+    "reviewConnect": "Connect project folder",
+    "reviewConnected": "Saving into: {name}",
+    "reviewPickHint": "Choose the project's web folder (the one with config.json).",
+    "reviewNotProject": "That folder has no config.json. Choose the web folder.",
+    "reviewNoFs": "This browser cannot save into folders. Use Chrome or Edge on a computer.",
+    "reviewFilter_needs": "Needs checking",
+    "reviewFilter_wrong": "Marked wrong",
+    "reviewFilter_recorded": "Recorded",
+    "reviewFilter_all": "All words",
+    "reviewSearch": "Search",
+    "reviewCount": "{n} words",
+    "reviewOk": "Sounds right",
+    "reviewWrong": "Wrong",
+    "reviewSay": "Respelling for the voice",
+    "reviewSayHint": "{n} respelled word(s) need new computer audio. Run this in Terminal from the amharic-lens folder (or ask Claude to run it):",
+    "reviewRecord": "Record",
+    "reviewStop": "Stop",
+    "reviewUse": "Use recording",
+    "reviewRetry": "Again",
+    "reviewMine": "My recording",
+    "reviewSaved": "Saved",
+    "reviewMicDenied": "Microphone permission was refused.",
+    "reviewNeedFolder": "Connect the project folder first.",
+    "reviewStatusOk": "checked",
+    "reviewStatusWrong": "wrong",
+    "reviewStatusNew": "not checked",
+    "reviewStatusRec": "recorded",
+    "reviewBack": "Back to the app",
+    "levelsTitle": "Levels",
+    "levelN": "Level {n}",
+    "bossLevel": "Boss level",
+    "levelLocked": "Finish the level before to open this one",
+    "levelStart": "Start",
+    "nextLevel": "Next level",
+    "retry": "Try again",
+    "toLevels": "All levels",
+    "levelFailed": "Out of time or lives. Try again!",
+    "failedAm": "እንደገና ሞክር!",
+    "levelInfo_rounds": "{n} rounds",
+    "levelInfo_choices": "{n} choices",
+    "levelInfo_pairs": "{n} pairs",
+    "levelInfo_letters": "{min}–{max} letters",
+    "levelInfo_lives": "{n} lives",
+    "levelInfo_time": "{n} s",
+    "levelInfo_am": "read Amharic",
+    "levelInfo_mixed": "pictures and words",
+    "levelInfo_picture": "pictures",
+    "levelInfo_listen": "listen only",
+    "levelInfo_peek": "quick peek",
+    "levelProgress": "{done} of {total} levels · {stars} stars",
+    "levelResult": "{score} of {total} correct",
+    "memoryResult": "All pairs in {moves} moves",
+    "timeLeft": "{n}s",
+    "livesLeft": "Lives",
+    "newRank": "New rank: {rank}!",
+    "rankTitle": "Your rank",
+    "rankNext": "{n} stars to {rank}",
+    "rankMax": "Top rank reached!",
+    "challengesTitle": "Challenges",
+    "claim": "Collect {n}",
+    "challengeDone": "Collected",
+    "chFound": "Discover {goal} words",
+    "chLevels": "Finish {goal} game levels",
+    "chFind": "Win Find it {goal} times",
+    "chPerfect": "Get 3 stars on {goal} levels",
+    "chBubble": "Finish {goal} Bubble Pop levels",
+    "chMemory": "Finish {goal} Memory Match levels",
+    "chLetters": "Finish {goal} Letter Builder levels",
+    "chDays": "Play on {goal} different days",
+    "chAlbums": "Complete {goal} sticker albums",
+    "chBoss": "Beat {goal} boss levels",
+    "allChallengesDone": "Every challenge done. Amazing!",
+    "practiceTitle": "Today's practice",
+    "practiceDue": "{n} words are ready to practise today.",
+    "practiceDone": "All done for today. Come back tomorrow for more!",
+    "practiceNeed": "Find {n} more words in a picture world, a game or with the camera, then practise them here every day.",
+    "practiceStart": "Practise",
+    "practiceAgain": "Practise more",
+    "practiceStreak": "{n}-day streak",
+    "practiceAskWord": "Which word is this?",
+    "practiceAskPicture": "Which picture is it?",
+    "practiceResult": "{score} of {total} right",
+    "practiceFinished": "Practice done!",
+    "practiceStrong": "{n} words are getting stronger.",
+    "practiceBack": "Back to games",
+    "chPractice": "Practise on {goal} different days",
+    "installApp": "Install the app",
+    "offlineReady": "Amharic Lens now works without internet.",
+    "parentsLink": "For parents",
+    "parentsTitle": "For parents",
+    "parentsIntro": "What your child has learned in Amharic Lens on this device. Nothing is sent anywhere.",
+    "pStatWords": "Words found",
+    "pStatStars": "Stars",
+    "pStatRank": "Rank",
+    "pStatDays": "Days played",
+    "pStatStreak": "Practice days in a row",
+    "pStatLetters": "Letters heard",
+    "pOf": "of {total}",
+    "pCalendar": "The last 4 weeks",
+    "pPlayed": "Played",
+    "pPractised": "Practised",
+    "pWordsTitle": "How well each word is known",
+    "pWordsHint": "Tap a word to hear it.",
+    "pStrong": "Strong",
+    "pLearning": "Learning",
+    "pWeak": "Needs practice",
+    "pNew": "Not practised yet",
+    "pMore": "and {n} more",
+    "pGamesTitle": "Games",
+    "pLevels": "{done} of {total} levels · {stars} stars",
+    "pAlbumsTitle": "Topics",
+    "pEmpty": "Nothing here yet.",
+    "exploreScenes": "Explore a picture",
+    "scenesTitle": "Picture worlds",
+    "scenesSub": "No camera needed: explore real places with your finger and hear what everything is called.",
+    "scenesFindTitle": "Find it in a picture",
+    "scenesFindSub": "Hear a word, then find it in the picture.",
+    "sceneProgress": "{n} of {total} found",
+    "sceneBack": "All pictures",
+    "sceneExploreHint": "Tap the glowing things in the picture to hear their names.",
+    "sceneFindHint": "Listen, then tap the right thing in the picture.",
+    "sceneFind": "Find:",
+    "sceneFindDone": "{score} of {total} found on the first try!",
+    "sceneAllFound": "You found everything in this picture! +{n} stars",
+    "sceneNewWord": "New word: {word}",
+    "chScenes": "Find everything in {goal} picture worlds",
+    "chScenesFind": "Play Find it in {goal} picture worlds",
+    "scenesCredits": "Picture worlds",
+    "photoCredits": "Photo credits",
+    "creditsIntro": "Photos from Wikimedia Commons, used under their free licences."
+  },
+  "voices": [
+    {
+      "id": "mekdes",
+      "label": "መቅደስ (woman)",
+      "dir": "audio/mekdes/",
+      "ext": "mp3",
+      "engine": "edge",
+      "engineVoice": "am-ET-MekdesNeural",
+      "engineRate": "-10%"
+    },
+    {
+      "id": "ameha",
+      "label": "አምኃ (man)",
+      "dir": "audio/ameha/",
+      "ext": "mp3",
+      "engine": "edge",
+      "engineVoice": "am-ET-AmehaNeural",
+      "engineRate": "-10%"
+    }
+  ],
+  "defaultVoice": "mekdes",
+  "play": {
+    "nextRoundMs": 1000,
+    "minPool": 12,
+    "stars": [
+      0.5,
+      0.75,
+      0.95
+    ],
+    "levels": [
+      {
+        "rounds": 6,
+        "choices": 2,
+        "rise": 12,
+        "show": "picture"
+      },
+      {
+        "rounds": 8,
+        "choices": 3,
+        "rise": 11,
+        "show": "picture"
+      },
+      {
+        "rounds": 8,
+        "choices": 4,
+        "rise": 10,
+        "show": "picture"
+      },
+      {
+        "rounds": 8,
+        "choices": 3,
+        "rise": 11,
+        "show": "am"
+      },
+      {
+        "rounds": 10,
+        "choices": 4,
+        "rise": 9,
+        "show": "mixed"
+      },
+      {
+        "rounds": 10,
+        "choices": 4,
+        "rise": 9,
+        "show": "am",
+        "lives": 3
+      },
+      {
+        "rounds": 10,
+        "choices": 5,
+        "rise": 8,
+        "show": "mixed",
+        "lives": 3
+      },
+      {
+        "rounds": 12,
+        "choices": 5,
+        "rise": 7,
+        "show": "am",
+        "lives": 3
+      },
+      {
+        "rounds": 12,
+        "choices": 6,
+        "rise": 7,
+        "show": "mixed",
+        "lives": 3
+      },
+      {
+        "rounds": 12,
+        "choices": 6,
+        "rise": 6,
+        "show": "am",
+        "lives": 2,
+        "boss": true
+      }
+    ]
+  },
+  "zone": {
+    "enabled": true,
+    "width": 0.64,
+    "height": 0.6,
+    "maxInputPx": 640
+  },
+  "categories": [
+    {
+      "id": "people",
+      "am": "ሰዎች",
+      "en": "People",
+      "cover": "girl"
+    },
+    {
+      "id": "kitchen",
+      "am": "ማድ ቤት",
+      "en": "Kitchen",
+      "cover": "jebena"
+    },
+    {
+      "id": "food",
+      "am": "ምግብ",
+      "en": "Food",
+      "cover": "mango"
+    },
+    {
+      "id": "animals",
+      "am": "እንስሳት",
+      "en": "Animals",
+      "cover": "lion"
+    },
+    {
+      "id": "clothes",
+      "am": "አልባሳት",
+      "en": "Clothes",
+      "cover": "dress"
+    },
+    {
+      "id": "home",
+      "am": "ቤት",
+      "en": "Home",
+      "cover": "house"
+    },
+    {
+      "id": "school",
+      "am": "ትምህርት ቤት",
+      "en": "School & tech",
+      "cover": "book"
+    },
+    {
+      "id": "play",
+      "am": "ጨዋታ",
+      "en": "Toys & sport",
+      "cover": "sports ball"
+    },
+    {
+      "id": "outside",
+      "am": "ውጪ",
+      "en": "Outside",
+      "cover": "tree"
+    }
+  ],
+  "memory": {
+    "flipBackMs": 900,
+    "stars": [
+      0.45,
+      0.6,
+      0.75
+    ],
+    "levels": [
+      {
+        "pairs": 3
+      },
+      {
+        "pairs": 4
+      },
+      {
+        "pairs": 5
+      },
+      {
+        "pairs": 6
+      },
+      {
+        "pairs": 6,
+        "timeLimit": 90
+      },
+      {
+        "pairs": 7,
+        "peekMs": 1500
+      },
+      {
+        "pairs": 8
+      },
+      {
+        "pairs": 8,
+        "timeLimit": 100
+      },
+      {
+        "pairs": 9,
+        "peekMs": 1200,
+        "timeLimit": 120
+      },
+      {
+        "pairs": 10,
+        "timeLimit": 130,
+        "boss": true
+      }
+    ]
+  },
+  "letters": {
+    "stars": [
+      0.5,
+      0.75,
+      0.95
+    ],
+    "levels": [
+      {
+        "rounds": 5,
+        "minLetters": 1,
+        "maxLetters": 2,
+        "extraTiles": 1,
+        "picture": true
+      },
+      {
+        "rounds": 6,
+        "minLetters": 2,
+        "maxLetters": 3,
+        "extraTiles": 2,
+        "picture": true
+      },
+      {
+        "rounds": 6,
+        "minLetters": 3,
+        "maxLetters": 3,
+        "extraTiles": 3,
+        "picture": true
+      },
+      {
+        "rounds": 7,
+        "minLetters": 3,
+        "maxLetters": 4,
+        "extraTiles": 3,
+        "picture": true
+      },
+      {
+        "rounds": 6,
+        "minLetters": 2,
+        "maxLetters": 3,
+        "extraTiles": 3,
+        "picture": false
+      },
+      {
+        "rounds": 7,
+        "minLetters": 3,
+        "maxLetters": 5,
+        "extraTiles": 4,
+        "picture": true,
+        "lives": 4
+      },
+      {
+        "rounds": 7,
+        "minLetters": 3,
+        "maxLetters": 4,
+        "extraTiles": 4,
+        "picture": false,
+        "lives": 4
+      },
+      {
+        "rounds": 8,
+        "minLetters": 4,
+        "maxLetters": 6,
+        "extraTiles": 5,
+        "picture": true,
+        "lives": 3
+      },
+      {
+        "rounds": 8,
+        "minLetters": 4,
+        "maxLetters": 8,
+        "extraTiles": 6,
+        "picture": false,
+        "lives": 3,
+        "boss": true
+      }
+    ]
+  },
+  "games": [
+    {
+      "id": "bubble",
+      "hue": 200,
+      "art": "img/ui/game-bubble.svg"
+    },
+    {
+      "id": "memory",
+      "hue": 150,
+      "art": "img/ui/game-memory.svg"
+    },
+    {
+      "id": "letters",
+      "hue": 40,
+      "art": "img/ui/game-letters.svg"
+    }
+  ],
+  "recorded": {
+    "dir": "audio/recorded/",
+    "formats": [
+      [
+        "audio/mp4",
+        "m4a"
+      ],
+      [
+        "audio/webm;codecs=opus",
+        "webm"
+      ],
+      [
+        "audio/webm",
+        "webm"
+      ]
+    ],
+    "maxSeconds": 4
+  },
+  "review": {
+    "filters": [
+      "needs",
+      "wrong",
+      "recorded",
+      "all"
+    ],
+    "defaultFilter": "needs"
+  },
+  "wotd": {
+    "enabled": true,
+    "onlyChecked": true,
+    "stars": 2,
+    "rewardDelayMs": 700,
+    "salt": "amharic-lens"
+  },
+  "motion": {
+    "flyMs": 900,
+    "stickerPx": 72,
+    "hopPx": 36,
+    "arcPx": 60,
+    "bumpMs": 420,
+    "bumpScale": 1.3,
+    "pointerFreshMs": 1500
+  },
+  "wordsPage": {
+    "emptyStickers": 4
+  },
+  "webp": {
+    "quality": 80,
+    "method": 6,
+    "folders": ["img/words/", "img/scenes/"],
+    "data": ["words.json", "scenes.json"],
+    "originalsDir": "../originals/"
+  },
+  "images": {
+    "dir": "img/words/",
+    "credits": "img/words/credits.json",
+    "thumbPx": 500,
+    "api": "https://en.wikipedia.org/w/api.php",
+    "commonsApi": "https://commons.wikimedia.org/w/api.php",
+    "userAgent": "AmharicLensBuilder/0.1 (educational app)",
+    "delaySeconds": 4,
+    "retryWaitSeconds": 30
+  },
+  "icons": {
+    "star": "img/ui/star.svg",
+    "starEmpty": "img/ui/star-empty.svg",
+    "lock": "img/ui/lock.svg",
+    "badge": "img/ui/badge.svg",
+    "speaker": "img/ui/speaker.svg",
+    "all": "img/ui/all.svg",
+    "crown": "img/ui/crown.svg",
+    "heart": "img/ui/heart.svg",
+    "heartEmpty": "img/ui/heart-empty.svg",
+    "timer": "img/ui/timer.svg",
+    "trophy": "img/ui/trophy.svg",
+    "check": "img/ui/check.svg"
+  },
+  "confetti": {
+    "count": 90,
+    "speed": 13,
+    "spread": 1.9,
+    "gravity": 0.32,
+    "drag": 0.985,
+    "sizePx": 11,
+    "lifeMs": 2600,
+    "originY": 0.35,
+    "bossSize": 2,
+    "rankSize": 2.2,
+    "smallSize": 0.45,
+    "colors": [
+      "--tibeb-g",
+      "--tibeb-y",
+      "--tibeb-r",
+      "--gold",
+      "--accent"
+    ]
+  },
+  "parents": {
+    "calendarDays": 28,
+    "strongBox": 3,
+    "wordsShown": 24
+  },
+  "scenes": {
+    "data": "scenes.json",
+    "dir": "img/scenes/",
+    "imagePx": 1280,
+    "detectMax": 40,
+    "minScore": 0.3,
+    "tiles": 2,
+    "tileOverlap": 0.25,
+    "minArea": 0.0025,
+    "exploreReward": 4,
+    "findReward": 5,
+    "nextMs": 1300,
+    "bubbleMs": 2600,
+    "lensZoom": 2.2,
+    "lensPx": 150,
+    "lensLiftPx": 90,
+    "minObjects": 3
+  },
+  "fidel": {
+    "data": "fidel.json",
+    "audioDir": "fidel/",
+    "rowGapMs": 650,
+    "wordsShown": 8
+  },
+  "practice": {
+    "art": "img/ui/game-practice.svg",
+    "perDay": 8,
+    "choices": 3,
+    "minWords": 4,
+    "intervalsDays": [
+      1,
+      2,
+      4,
+      7,
+      15,
+      30
+    ],
+    "reward": 3,
+    "nextMs": 1400,
+    "modes": [
+      "pickWord",
+      "pickPicture"
+    ]
+  },
+  "offline": {
+    "enabled": true,
+    "version": 6,
+    "worker": "sw.js",
+    "shell": [
+      "./",
+      "index.html",
+      "style.css",
+      "app.js",
+      "games.js",
+      "detectors.js",
+      "liquid.js",
+      "config.json",
+      "words.json",
+      "review.html",
+      "review.css",
+      "review.js",
+      "credits.html",
+      "manifest.webmanifest",
+      "img/words/credits.json",
+      "practice.js",
+      "fidel.js",
+      "fidel.json",
+      "confetti.js",
+      "parents.html",
+      "parents.js",
+      "parents.css",
+      "scenes.js",
+      "scenes.json",
+      "wotd.js",
+      "motion.js"
+    ],
+    "uiDir": "img/ui/",
+    "uiFiles": [
+      "star.svg",
+      "star-empty.svg",
+      "lock.svg",
+      "badge.svg",
+      "speaker.svg",
+      "all.svg",
+      "crown.svg",
+      "heart.svg",
+      "heart-empty.svg",
+      "timer.svg",
+      "trophy.svg",
+      "check.svg",
+      "game-bubble.svg",
+      "game-memory.svg",
+      "game-letters.svg",
+      "game-practice.svg",
+      "app-icon.svg",
+      "app-icon-192.png",
+      "app-icon-512.png"
+    ],
+    "networkFirst": [
+      "\\.html$",
+      "\\.js$",
+      "\\.css$",
+      "\\.json$",
+      "\\.webmanifest$",
+      "/$"
+    ],
+    "crossOrigin": [
+      "https://fonts.googleapis.com",
+      "https://fonts.gstatic.com"
+    ]
+  },
+  "glass": {
+    "refraction": true,
+    "strength": 34,
+    "bezelPx": 18,
+    "falloff": 2,
+    "maxArea": 240000,
+    "refract": [
+      ".topbar-inner",
+      ".tabs",
+      ".stars",
+      ".theme",
+      ".btn",
+      ".game-pill",
+      ".back"
+    ],
+    "shine": [
+      ".card",
+      ".game-tile",
+      ".btn",
+      ".rank-card",
+      ".challenge",
+      ".album",
+      ".tabs",
+      ".topbar-inner",
+      ".stars",
+      ".theme",
+      ".game-pill",
+      ".fc-inner"
+    ],
+    "slide": [
+      ".tabs",
+      ".theme"
+    ],
+    "selected": "[aria-selected='true'], [aria-checked='true']"
+  },
+  "purgeStorage": [
+    "photos"
+  ],
+  "progress": {
+    "unlockStars": 1,
+    "bossEvery": 0,
+    "ranks": [
+      {
+        "xp": 0,
+        "am": "ጀማሪ",
+        "en": "Beginner"
+      },
+      {
+        "xp": 15,
+        "am": "ተማሪ",
+        "en": "Learner"
+      },
+      {
+        "xp": 40,
+        "am": "አሳሽ",
+        "en": "Explorer"
+      },
+      {
+        "xp": 80,
+        "am": "ጎበዝ",
+        "en": "Clever one"
+      },
+      {
+        "xp": 140,
+        "am": "አዋቂ",
+        "en": "Expert"
+      },
+      {
+        "xp": 220,
+        "am": "ሻምፒዮን",
+        "en": "Champion"
+      },
+      {
+        "xp": 320,
+        "am": "ጀግና",
+        "en": "Hero"
+      }
+    ]
+  },
+  "challengesShown": 3,
+  "challenges": [
+    {
+      "id": "found5",
+      "metric": "found",
+      "goal": 5,
+      "reward": 3,
+      "text": "chFound"
+    },
+    {
+      "id": "scenes1",
+      "metric": "scenesExplored",
+      "goal": 1,
+      "reward": 4,
+      "text": "chScenes"
+    },
+    {
+      "id": "level1",
+      "metric": "levels",
+      "goal": 1,
+      "reward": 2,
+      "text": "chLevels"
+    },
+    {
+      "id": "find3",
+      "metric": "findWins",
+      "goal": 3,
+      "reward": 3,
+      "text": "chFind"
+    },
+    {
+      "id": "perfect1",
+      "metric": "perfect",
+      "goal": 1,
+      "reward": 3,
+      "text": "chPerfect"
+    },
+    {
+      "id": "found15",
+      "metric": "found",
+      "goal": 15,
+      "reward": 5,
+      "text": "chFound"
+    },
+    {
+      "id": "scenesFind2",
+      "metric": "scenesFound",
+      "goal": 2,
+      "reward": 6,
+      "text": "chScenesFind"
+    },
+    {
+      "id": "bubble3",
+      "metric": "bubbleLevels",
+      "goal": 3,
+      "reward": 4,
+      "text": "chBubble"
+    },
+    {
+      "id": "memory3",
+      "metric": "memoryLevels",
+      "goal": 3,
+      "reward": 4,
+      "text": "chMemory"
+    },
+    {
+      "id": "letters3",
+      "metric": "lettersLevels",
+      "goal": 3,
+      "reward": 4,
+      "text": "chLetters"
+    },
+    {
+      "id": "days2",
+      "metric": "days",
+      "goal": 2,
+      "reward": 3,
+      "text": "chDays"
+    },
+    {
+      "id": "practice2",
+      "metric": "practiceDays",
+      "goal": 2,
+      "reward": 4,
+      "text": "chPractice"
+    },
+    {
+      "id": "album1",
+      "metric": "albums",
+      "goal": 1,
+      "reward": 8,
+      "text": "chAlbums"
+    },
+    {
+      "id": "fidel3",
+      "metric": "fidelRows",
+      "goal": 3,
+      "reward": 4,
+      "text": "chFidel"
+    },
+    {
+      "id": "find10",
+      "metric": "findWins",
+      "goal": 10,
+      "reward": 6,
+      "text": "chFind"
+    },
+    {
+      "id": "found30",
+      "metric": "found",
+      "goal": 30,
+      "reward": 8,
+      "text": "chFound"
+    },
+    {
+      "id": "perfect5",
+      "metric": "perfect",
+      "goal": 5,
+      "reward": 8,
+      "text": "chPerfect"
+    },
+    {
+      "id": "levels12",
+      "metric": "levels",
+      "goal": 12,
+      "reward": 8,
+      "text": "chLevels"
+    },
+    {
+      "id": "scenes5",
+      "metric": "scenesExplored",
+      "goal": 5,
+      "reward": 15,
+      "text": "chScenes"
+    },
+    {
+      "id": "boss1",
+      "metric": "bosses",
+      "goal": 1,
+      "reward": 10,
+      "text": "chBoss"
+    },
+    {
+      "id": "days5",
+      "metric": "days",
+      "goal": 5,
+      "reward": 8,
+      "text": "chDays"
+    },
+    {
+      "id": "practice7",
+      "metric": "practiceDays",
+      "goal": 7,
+      "reward": 12,
+      "text": "chPractice"
+    },
+    {
+      "id": "found60",
+      "metric": "found",
+      "goal": 60,
+      "reward": 12,
+      "text": "chFound"
+    },
+    {
+      "id": "album3",
+      "metric": "albums",
+      "goal": 3,
+      "reward": 15,
+      "text": "chAlbums"
+    },
+    {
+      "id": "fidel15",
+      "metric": "fidelRows",
+      "goal": 15,
+      "reward": 12,
+      "text": "chFidel"
+    },
+    {
+      "id": "find25",
+      "metric": "findWins",
+      "goal": 25,
+      "reward": 12,
+      "text": "chFind"
+    },
+    {
+      "id": "perfect12",
+      "metric": "perfect",
+      "goal": 12,
+      "reward": 15,
+      "text": "chPerfect"
+    },
+    {
+      "id": "boss3",
+      "metric": "bosses",
+      "goal": 3,
+      "reward": 20,
+      "text": "chBoss"
+    },
+    {
+      "id": "found100",
+      "metric": "found",
+      "goal": 100,
+      "reward": 20,
+      "text": "chFound"
+    },
+    {
+      "id": "fidel34",
+      "metric": "fidelRows",
+      "goal": 34,
+      "reward": 25,
+      "text": "chFidel"
+    },
+    {
+      "id": "levels29",
+      "metric": "levels",
+      "goal": 29,
+      "reward": 25,
+      "text": "chLevels"
+    },
+    {
+      "id": "days10",
+      "metric": "days",
+      "goal": 10,
+      "reward": 15,
+      "text": "chDays"
+    },
+    {
+      "id": "practice20",
+      "metric": "practiceDays",
+      "goal": 20,
+      "reward": 25,
+      "text": "chPractice"
+    }
+  ]
+}
