@@ -194,7 +194,7 @@
     "reviewOk": "Sounds right",
     "reviewWrong": "Wrong",
     "reviewSay": "Respelling for the voice",
-    "reviewSayHint": "{n} respelled word(s) need new computer audio. Run this in Terminal from the amharic-lens folder (or ask Claude to run it):",
+    "reviewSayHint": "{n} respelled word(s) need new computer audio. Run this in Terminal from the amharic-lens folder:",
     "reviewRecord": "Record",
     "reviewStop": "Stop",
     "reviewUse": "Use recording",

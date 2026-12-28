@@ -1,8 +1,8 @@
 # Amharic Lens
 
-Point a camera at everyday objects and hear their names in Amharic. Runs entirely in the browser; no server-side code and no training.
+Point a camera at everyday objects and hear their names in Amharic. Runs entirely in the browser; there is no server, and camera pictures never leave the device.
 
-- Explore: hold an object inside the tibeb scan frame; it gets an Amharic label, is spoken aloud and appears on a flashcard with the child's own photo of it
+- Explore: hold an object inside the tibeb scan frame; it gets an Amharic label, is spoken aloud and appears on a flashcard with a photo
 - Find it: a button in Explore (camera or an open picture) that turns it round: the app says a word, the child finds the object
 - Play: a hub with a rank card, a challenges board and three games, each a ladder of levels
   (1-3 stars per level, the next opens after a pass, the last one is a boss level). Levels,
@@ -118,3 +118,9 @@ hear a word and find it in the picture (Find it). A glass magnifier follows the 
 
 Letters ሢ and ኆ: the voice service returns no audio for them, so their files are copies of ሺ (123a) and
 ሆ (1206), which sound the same.
+
+## Licence and credits
+
+The code is released under the [GNU AGPL v3](LICENSE), which the YOLO-World model exported with Ultralytics
+(`web/model/world/`) requires. Photos come from Wikimedia Commons and keep their own licences, listed in
+`web/credits.html`. Other libraries in `web/vendor/` keep theirs.
