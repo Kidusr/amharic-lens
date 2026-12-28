@@ -43,6 +43,7 @@ const fidel = {
     if (!a) { a = new Audio(this.src(letter)); this.audio.set(key, a); }
     a.playbackRate = state.slow ? cfg.speech.slowRate : 1;
     a.currentTime = 0;
+    tell("spoke", { ch: letter.ch });
     return a.play().catch(() => {});
   },
   markHeard(letter) {

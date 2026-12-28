@@ -77,6 +77,7 @@ const motion = {
     root.style.setProperty("--vt-dir", dir);
     root.classList.add("vt-sliding");
     const t = document.startViewTransition(change);
-    t.finished.finally(() => root.classList.remove("vt-sliding"));
+    t.ready.catch(() => {});   // resizing the window cuts the slide short, which is fine
+    t.finished.catch(() => {}).finally(() => root.classList.remove("vt-sliding"));
   },
 };

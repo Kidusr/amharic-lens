@@ -61,6 +61,7 @@ const scenes = {
     this.scene = s; this.mode = mode; this.over = false;
     clearTimeout(this.wait);
     els.viewRow.hidden = true;
+    $("landing").hidden = true;
     setFinding(false);   // the camera part steps aside while a picture is open
     this.strip.parentElement.hidden = true;
     const v = this.view;
@@ -140,6 +141,7 @@ const scenes = {
     this.view.hidden = true;
     this.view.replaceChildren();
     els.viewRow.hidden = state.tab !== "explore";
+    $("landing").hidden = state.tab !== "explore";
     updateFinding();
     if (state.tab === "explore") this.renderStrip();
   },
@@ -219,7 +221,7 @@ const scenes = {
       this.wait = setTimeout(() => { spot.classList.remove("right"); this.askNext(); }, cfg.scenes.nextMs);
     } else {
       this.firstTry = false;
-      spot.classList.remove("nope"); void spot.offsetWidth; spot.classList.add("nope");
+      spot.classList.remove("nope"); void spot.offsetWidth; spot.classList.add("nope"); tell("mood", "sad");
     }
   },
   miss(e) {

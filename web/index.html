@@ -14,14 +14,16 @@
   <link rel="icon" href="img/ui/app-icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/ui/app-icon-192.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lively.css">
 </head>
 <body>
+  <canvas id="sky" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main" data-t="skipToMain"></a>
   <!-- All visible text is filled from config.json (data-t = key in cfg.text). -->
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#" aria-label="Amharic Lens">
-        <span class="logo" aria-hidden="true"><span lang="am">አ</span></span>
+        <span class="logo" aria-hidden="true"><img src="img/ui/app-icon.svg" alt=""></span>
         <span class="brand-text">
           <b data-t="brandEn"></b>
           <span lang="am" data-t="brandAm"></span>
@@ -79,6 +81,40 @@
       </div>
     </section>
 
+    <!-- Landing: a lens over a real photo. It steps aside once the camera or a photo is in use (landing.js). -->
+    <section id="landing">
+      <div id="startPanel" class="hero">
+        <div class="hero-text">
+          <p class="eyebrow" data-t="heroEyebrow"></p>
+          <p class="hero-title"><span data-t="heroLine1"></span> <span id="heroWord" class="hero-word"></span> <span data-t="heroLine2"></span></p>
+          <p class="hero-sub" data-t="heroText"></p>
+          <div class="hero-go">
+            <button id="startBtn" class="btn btn-gold btn-lg" data-t="startCamera"></button>
+            <label class="btn btn-ghost">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg>
+              <span data-t="usePhoto"></span>
+              <input id="photoInput" type="file" accept="image/*" hidden>
+            </label>
+          </div>
+          <p id="startMsg" class="msg" role="status"></p>
+        </div>
+        <div class="hero-side">
+          <div id="heroStage" class="hero-stage" role="img" data-t-label="heroStage">
+            <img id="heroPhoto" alt="" draggable="false">
+            <div id="heroLens" class="hero-lens" aria-hidden="true"></div>
+            <div id="heroTag" class="hero-tag" aria-hidden="true"><b lang="am"></b><span></span></div>
+          </div>
+          <div class="hero-bar">
+            <button id="heroHear" class="btn btn-gold" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span data-t="heroHear"></span></button>
+            <button id="toScenes" class="btn btn-ghost" type="button" data-t="heroOpen"></button>
+            <button id="heroNext" class="btn btn-ghost" type="button" data-t="heroNext"></button>
+          </div>
+          <p id="heroCredit" class="sv-credit"></p>
+        </div>
+      </div>
+      <div id="band" class="band" role="group" data-t-label="bandLabel"></div>
+    </section>
+
     <div class="view-row" id="viewRow">
       <!-- Camera stage of the Explore tab.
            The video plays on its own layer; the canvas on top only draws boxes. -->
@@ -87,28 +123,6 @@
         <canvas id="view" data-t-label="cameraLabel"></canvas>
         <div id="zone" class="zone" hidden><span id="zoneLabel" class="zone-label" lang="am"></span></div>
         <span id="stats" class="stats" hidden></span>
-
-        <div id="startPanel" class="overlay">
-          <div class="overlay-card">
-            <span class="overlay-badge" data-t="startBadge"></span>
-            <p class="overlay-am" lang="am" data-t="startAm"></p>
-            <p class="overlay-en" data-t="startText"></p>
-            <button id="startBtn" class="btn btn-gold btn-lg" data-t="startCamera"></button>
-            <span class="overlay-or" data-t="startOr"></span>
-            <div class="overlay-alts">
-              <label class="btn btn-on-dark">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg>
-                <span data-t="usePhoto"></span>
-                <input id="photoInput" type="file" accept="image/*" hidden>
-              </label>
-              <button id="toScenes" class="btn btn-on-dark" type="button">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M10 20v-5h4v5"/></svg>
-                <span data-t="exploreScenes"></span>
-              </button>
-            </div>
-            <p id="startMsg" class="msg" role="status"></p>
-          </div>
-        </div>
 
         <div id="findBanner" class="find-banner" hidden>
           <span class="find-label" data-t="findA"></span>
@@ -253,6 +267,10 @@
   <!-- The letter sheet of the ፊደል tab (filled by fidel.js) -->
   <div class="fidel-sheet lg-panel" id="fidelSheet" hidden></div>
 
+  <button id="buddy" type="button" data-t-label="buddyLabel" aria-expanded="false" aria-controls="buddyBubble"></button>
+  <div id="buddyBubble" class="buddy-bubble" hidden></div>
+
+  <script src="calendar.js"></script>
   <script src="detectors.js"></script>
   <script src="confetti.js"></script>
   <script src="app.js"></script>
@@ -262,6 +280,9 @@
   <script src="scenes.js"></script>
   <script src="wotd.js"></script>
   <script src="motion.js"></script>
+  <script src="sky.js"></script>
+  <script src="buddy.js"></script>
+  <script src="landing.js"></script>
   <script src="liquid.js"></script>
 </body>
 </html>

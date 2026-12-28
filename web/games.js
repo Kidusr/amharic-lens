@@ -517,7 +517,7 @@ const letters = {
     if (this.over || !slot || tile.disabled) return;
     if (ch !== slot.dataset.ch) {
       this.clean = false;
-      tile.classList.remove("wrong"); void tile.offsetWidth; tile.classList.add("wrong");
+      tile.classList.remove("wrong"); void tile.offsetWidth; tile.classList.add("wrong"); tell("mood", "sad");
       if (this.lv.lives) {
         this.lives -= 1;
         this.livesEl.draw(this.lives);

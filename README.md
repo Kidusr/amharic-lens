@@ -2,6 +2,8 @@
 
 Point a camera at everyday objects and hear their names in Amharic. Runs entirely in the browser; there is no server, and camera pictures never leave the device.
 
+- Landing: a lens moves over a real photo and names what it finds; move it yourself, tap to hear the word, or start your own camera
+- The jebena in the corner has a lens for an eye. It follows the pointer, shows the letter being spoken, teaches a word when tapped, and dresses up for holidays (Genna, Timkat, Fasika, Enkutatash, Meskel, Eid and others; add `?season=genna` to the address to preview one)
 - Explore: hold an object inside the tibeb scan frame; it gets an Amharic label, is spoken aloud and appears on a flashcard with a photo
 - Find it: a button in Explore (camera or an open picture) that turns it round: the app says a word, the child finds the object
 - Play: a hub with a rank card, a challenges board and three games, each a ladder of levels
@@ -51,6 +53,7 @@ Open http://localhost:8765. Phones need HTTPS for the camera, so test on a phone
 ## Change things without touching code
 
 - `web/words.json`: one entry per object (`id` is the COCO class name, `am`, `tr` transliteration, `en`, `audio` file stem, `image`, `tags`). Words tagged `home` are the ones Find it asks for.
+- `web/config.json` also holds the landing photos and word band (`landing`), the drifting letters (`sky`), the jebena (`buddy`) and the holidays (`seasons`). Their code is in `landing.js`, `sky.js`, `buddy.js` and `calendar.js`, and their colours in `lively.css`.
 - `web/config.json`: model paths, GPU backend order, detection thresholds, camera, voices, speech timing, game settings and all on-screen messages. Add a voice by adding an entry to `voices`. `zone` sets the scan frame size, `cards` the flashcard photos, `play` the game.
 
 After adding or editing words, regenerate audio:

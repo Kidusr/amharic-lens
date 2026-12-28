@@ -182,7 +182,7 @@ const practice = {
       showScore(this.board.querySelector(".game-score"), this.score);
       this.wait = setTimeout(() => this.next(), p.nextMs);
     } else {
-      btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong");
+      btn.classList.remove("wrong"); void btn.offsetWidth; btn.classList.add("wrong"); tell("mood", "sad");
       btn.disabled = true;
       if (first) {
         // Back to the first box (returns tomorrow), and once more at the end of this session.

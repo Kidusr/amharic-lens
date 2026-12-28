@@ -65,6 +65,23 @@
   },
   "storagePrefix": "al.",
   "text": {
+    "heroEyebrow": "ይህ ምንድን ነው? · What is this?",
+    "heroLine1": "Point at the",
+    "heroLine2": "Hear it in Amharic.",
+    "heroText": "Move the lens over the photo, or point your own camera at things around you. Pictures never leave your device.",
+    "heroHear": "Hear it",
+    "heroNext": "Next picture",
+    "heroOpen": "Explore this picture",
+    "heroStage": "A photo with a lens. Move it over things to see their Amharic names, and tap to hear them.",
+    "bandLabel": "Words to tap and hear",
+    "buddyLabel": "The jebena. Tap it to learn a word",
+    "buddyHello": "Tap me and I'll teach you a word.",
+    "buddyAnother": "Another word",
+    "buddyHear": "Hear it again",
+    "buddyDress": "Change my outfit",
+    "buddyPick": "Pick an outfit",
+    "outfitAuto": "Match the date",
+    "outfitNone": "Everyday",
     "loadingModel": "Getting the object finder ready...",
     "loadingModelPct": "Downloading the object finder, first time only: {n}%",
     "findStart": "Play Find it",
@@ -644,6 +661,27 @@
     "rewardDelayMs": 700,
     "salt": "amharic-lens"
   },
+  "landing": {"scenes": ["coffee", "kitchen", "street", "market"], "lensPx": 170, "lensZoom": 1.9, "wanderMs": 3200, "restMs": 2600, "reach": 0.13, "band": ["jebena", "cup", "bread", "banana", "orange", "lion", "donkey", "chicken", "goat", "book", "chair", "taxi", "basket", "umbrella", "shoe", "sun", "tree", "sports ball"]},
+  "sky": {"letters": 26, "size": [16, 44], "fall": 14, "sway": 14, "push": 140, "strength": 0.5, "sharpness": 1.5, "burst": 14},
+  "buddy": {"reach": 7, "near": 200, "lean": 6, "sleepAfter": 25, "lastsMs": {"happy": 1700, "sad": 1500}, "letterMs": 2600, "greetMs": 8000},
+  "seasons": {
+    "art": "img/ui/seasons.svg",
+    "logo": "img/ui/app-icon.svg",
+    "list": [
+      {"id": "newyear", "name": "New Year", "greeting": "Happy New Year!", "wear": "party", "drift": "confetti", "fall": 70, "size": 34, "many": 34, "sway": 24, "spin": 2.5, "strength": 0.85, "when": [{"calendar": "gregory", "month": 1, "day": 1, "before": 4, "after": 2}]},
+      {"id": "genna", "name": "Genna", "greeting": "Melkam Genna! መልካም ገና!", "wear": "netela", "drift": "star", "fall": 26, "size": 20, "many": 30, "sway": 12, "spin": 0.8, "strength": 0.85, "when": [{"calendar": "gregory", "month": 1, "day": 7, "before": 3, "after": 1}]},
+      {"id": "timkat", "name": "Timkat", "greeting": "Melkam Timkat! መልካም ጥምቀት!", "wear": "umbrella", "drift": "drop", "fall": 80, "size": 20, "many": 30, "sway": 8, "spin": 0, "strength": 0.85, "when": [{"calendar": "ethiopic", "month": 5, "day": 11, "before": 2, "after": 1}]},
+      {"id": "valentine", "name": "Valentine's Day", "greeting": "Happy Valentine's Day!", "wear": "hearts", "drift": "heart", "fall": -34, "size": 26, "many": 24, "sway": 22, "spin": 0.5, "strength": 0.85, "when": [{"calendar": "gregory", "month": 2, "day": 14, "before": 4, "after": 0}]},
+      {"id": "fasika", "name": "Fasika", "greeting": "Melkam Fasika! መልካም ፋሲካ!", "wear": "egg", "drift": "petal", "fall": 36, "size": 26, "many": 28, "sway": 26, "spin": 1, "strength": 0.85, "when": [{"easter": "orthodox", "before": 3, "after": 1}]},
+      {"id": "easter", "name": "Easter", "greeting": "Happy Easter!", "wear": "egg", "drift": "petal", "fall": 36, "size": 26, "many": 28, "sway": 26, "spin": 1, "strength": 0.85, "when": [{"easter": "western", "before": 3, "after": 1}]},
+      {"id": "eid", "name": "Eid", "greeting": "Eid Mubarak!", "wear": "kufi", "drift": "moon", "fall": 24, "size": 26, "many": 22, "sway": 14, "spin": 0.3, "strength": 0.85, "when": [{"calendar": "islamic-umalqura", "month": 10, "day": 1, "before": 1, "after": 2}, {"calendar": "islamic-umalqura", "month": 12, "day": 10, "before": 1, "after": 2}]},
+      {"id": "rain", "name": "Rainy season", "greeting": "Rainy season! Stay dry.", "wear": "rainhat", "drift": "rain", "fall": 420, "size": 18, "many": 46, "sway": 4, "spin": 0, "strength": 0.7, "when": [{"calendar": "gregory", "month": 7, "day": 20, "before": 30, "after": 35}]},
+      {"id": "enkutatash", "name": "Enkutatash", "greeting": "Melkam Addis Amet! መልካም አዲስ ዓመት!", "wear": "wreath", "drift": "adey", "fall": 38, "size": 28, "many": 32, "sway": 26, "spin": 1.2, "strength": 0.95, "when": [{"calendar": "ethiopic", "month": 1, "day": 1, "before": 5, "after": 4}]},
+      {"id": "meskel", "name": "Meskel", "greeting": "Melkam Meskel! መልካም መስቀል!", "wear": "flower", "drift": "ember", "fall": -60, "size": 18, "many": 38, "sway": 22, "spin": 0, "strength": 0.9, "when": [{"calendar": "ethiopic", "month": 1, "day": 17, "before": 2, "after": 1}]},
+      {"id": "halloween", "name": "Halloween", "greeting": "Happy Halloween!", "wear": "witch", "drift": "ghost", "fall": -26, "size": 34, "many": 20, "sway": 26, "spin": 0.4, "strength": 0.8, "when": [{"calendar": "gregory", "month": 10, "day": 31, "before": 7, "after": 0}]},
+      {"id": "christmas", "name": "Christmas", "greeting": "Merry Christmas!", "wear": "santa", "drift": "snow", "fall": 44, "size": 24, "many": 40, "sway": 22, "spin": 0.9, "strength": 0.95, "when": [{"calendar": "gregory", "month": 12, "day": 25, "before": 14, "after": 2}]}
+    ]
+  },
   "motion": {
     "flyMs": 900,
     "stickerPx": 72,
@@ -758,7 +796,7 @@
   },
   "offline": {
     "enabled": true,
-    "version": 7,
+    "version": 8,
     "worker": "sw.js",
     "shell": [
       "./",
@@ -786,6 +824,11 @@
       "scenes.js",
       "scenes.json",
       "wotd.js",
+      "lively.css",
+      "calendar.js",
+      "sky.js",
+      "buddy.js",
+      "landing.js",
       "motion.js"
     ],
     "uiDir": "img/ui/",
@@ -806,6 +849,7 @@
       "game-memory.svg",
       "game-letters.svg",
       "game-practice.svg",
+      "seasons.svg",
       "app-icon.svg",
       "app-icon-192.png",
       "app-icon-512.png"

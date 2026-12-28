@@ -1,0 +1,88 @@
+/* One living green, from leaf to emerald, with cream and a little gold. This file sits on top of
+   style.css: colours, the drifting background, the landing part of Explore and the jebena. */
+:root {
+  --bg: #9fe8c6; --bg-2: #d8f7e7; --surface: #ffffff; --surface-2: #f2fdf7; --ink: #06301f; --ink-2: #14503a; --muted: #2a5c46; --line: #b5e6cf;
+  --accent: #0a6040; --accent-2: #084b33; --accent-ink: #ffffff; --glow: #e0fbee; --deep: #58d29f; --drift: #ffffff;
+  --lg-panel: rgba(255,255,255,0.74); --lg-clear: rgba(255,255,255,0.46); --lg-bar: rgba(214,248,232,0.78); --lg-pattern: transparent;
+  --blob-1: transparent; --blob-2: transparent; --blob-3: transparent;
+  --shadow-sm: 0 1px 2px rgba(4,60,38,0.08), 0 2px 8px rgba(4,60,38,0.07); --shadow: 0 2px 4px rgba(4,60,38,0.07), 0 14px 34px rgba(4,60,38,0.14); --lg-drop: 0 10px 30px rgba(4,60,38,0.14), 0 1px 3px rgba(4,60,38,0.1);
+  --frame: #ffffff; --pot: #0d7a50; --pot-line: #053a26;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0b6a47; --bg-2: #0d5a3e; --surface: #0f5c40; --surface-2: #11694a; --ink: #f1fff8; --ink-2: #d5f5e5; --muted: #c0ead6; --line: #2b8763;
+  --accent: #8df2c2; --accent-2: #b4f8d7; --accent-ink: #053a26; --glow: #17a06c; --deep: #064a31; --drift: #8df2c2;
+  --lg-panel: rgba(4,56,37,0.5); --lg-clear: rgba(4,56,37,0.36); --lg-bar: rgba(6,66,44,0.8); --lg-pattern: transparent; --blob-1: transparent; --blob-2: transparent; --blob-3: transparent;
+  --shadow-sm: 0 1px 2px rgba(0,30,18,0.3); --shadow: 0 12px 32px rgba(0,30,18,0.35); --lg-drop: 0 12px 34px rgba(0,30,18,0.32); --frame: #f1fff8; --pot: #21b57c; --pot-line: #03281a;
+} }
+:root[data-theme="dark"] {
+  --bg: #0b6a47; --bg-2: #0d5a3e; --surface: #0f5c40; --surface-2: #11694a; --ink: #f1fff8; --ink-2: #d5f5e5; --muted: #c0ead6; --line: #2b8763;
+  --accent: #8df2c2; --accent-2: #b4f8d7; --accent-ink: #053a26; --glow: #17a06c; --deep: #064a31; --drift: #8df2c2;
+  --lg-panel: rgba(4,56,37,0.5); --lg-clear: rgba(4,56,37,0.36); --lg-bar: rgba(6,66,44,0.8); --lg-pattern: transparent; --blob-1: transparent; --blob-2: transparent; --blob-3: transparent;
+  --shadow-sm: 0 1px 2px rgba(0,30,18,0.3); --shadow: 0 12px 32px rgba(0,30,18,0.35); --lg-drop: 0 12px 34px rgba(0,30,18,0.32); --frame: #f1fff8; --pot: #21b57c; --pot-line: #03281a;
+}
+/* The light drifts slowly by itself. */
+body::before { inset: -25%; background: radial-gradient(36% 34% at 30% 28%, var(--glow), transparent 72%), radial-gradient(40% 40% at 74% 78%, var(--deep), transparent 74%), radial-gradient(24% 24% at 82% 20%, var(--glow), transparent 72%); z-index: -2; animation: drift 22s ease-in-out infinite alternate; }
+body::after { display: none; }
+@keyframes drift { from { transform: translate(-4%, -2%) scale(1); } to { transform: translate(6%, 5%) scale(1.15) rotate(8deg); } }
+#sky { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+/* The woven tibeb stays where it means something: around the scan frame and on the memory cards. */
+.fc-inner::before, .game::after, .game-tile::before { display: none; }
+
+.logo { position: relative; width: 46px; height: 46px; padding: 0; background: none; box-shadow: none; border-radius: 12px; transition: rotate var(--t-move) var(--lg-ease); flex: none; }
+.logo img, .logo svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } .logo svg { overflow: visible; stroke-width: 0; fill: initial; } .brand:hover .logo { rotate: -8deg; }
+
+main a:not(.btn) { color: var(--accent); }
+/* ---------- landing ---------- */
+body:not(.landing) .band { display: none; }
+.landing .intro, .landing #viewRow, .landing #explorePanel { display: none; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 28px 44px; align-items: center; padding: 34px 0 30px; }
+.hero-title { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(2.5rem, 4vw, 3.4rem); line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+.hero-title > span:last-child { display: block; }
+.hero-word { display: inline-block; padding: 0 0.16em 0.06em; margin: 0.04em -0.06em; border-radius: 0.2em; background: var(--ink); color: var(--bg); } .hero-word::after { content: "."; }
+.hero-sub { margin: 18px 0 24px; max-width: 44ch; font-size: 1.1rem; color: var(--ink-2); } .hero-go, .hero-bar { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero .msg:empty { display: none; } .hero .msg { font-weight: 700; margin-top: 12px; }
+.hero-stage { position: relative; border: 10px solid var(--frame); border-radius: 26px; box-shadow: var(--shadow); rotate: 1.4deg; cursor: none; touch-action: pan-y; background: var(--bg-2); user-select: none; -webkit-user-select: none; }
+.hero-stage > img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: fill; border-radius: 16px; }
+.hero-lens { position: absolute; left: 0; top: 0; border-radius: 50%; background-repeat: no-repeat; pointer-events: none; will-change: transform; border: 5px solid var(--gold); background-origin: border-box;
+  box-shadow: 0 0 0 3px #fff, 0 14px 34px rgba(0,0,0,0.38), inset 0 0 22px rgba(255,255,255,0.35); transition: transform 0.9s cubic-bezier(.3,.8,.3,1), background-position 0.9s cubic-bezier(.3,.8,.3,1); }
+.hero-lens::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(60% 40% at 30% 16%, rgba(255,255,255,0.6), transparent 62%); }
+.hero-tag { position: absolute; left: 0; top: 0; display: grid; justify-items: center; line-height: 1.15; white-space: nowrap; padding: 8px 18px 9px; border-radius: 16px; background: #fff; color: #06301f; box-shadow: 0 8px 24px rgba(0,0,0,0.26); pointer-events: none; opacity: 0; transition: transform 0.9s cubic-bezier(.3,.8,.3,1), opacity var(--t-state); }
+.hero-tag.on { opacity: 1; } .hero-tag b { font-size: 1.5rem; } .hero-tag span { font-weight: 700; font-size: 0.85rem; color: #2a5c46; }
+.by-hand { transition: opacity var(--t-state); } .hero-bar { margin-top: 24px; } .hero-side .sv-credit { margin-top: 10px; }
+.band { margin: 6px calc(50% - 50vw) 34px; overflow: hidden; background: var(--frame); color: #06301f; rotate: -1deg; box-shadow: var(--shadow-sm); }
+.band-run { display: flex; width: max-content; animation: band 70s linear infinite; } .band:hover .band-run, .band:focus-within .band-run { animation-play-state: paused; }
+.band ul { list-style: none; margin: 0; padding: 0 6px; display: flex; } .band button { display: flex; align-items: center; gap: 10px; min-height: 72px; padding: 8px 18px 8px 10px; border: 0; background: none; white-space: nowrap; transition: transform var(--t-move) var(--lg-ease); } .band button:hover { transform: scale(1.06); } .band button:focus-visible { outline-offset: -4px; }
+.band span { width: 50px; height: 50px; border-radius: 14px; overflow: hidden; flex: none; } .band img { width: 100%; height: 100%; object-fit: cover; display: block; } .band b { font-size: 1.35rem; } .band small { font-size: 0.95rem; color: #2a5c46; font-weight: 700; }
+@keyframes band { to { transform: translateX(-50%); } }
+
+/* ---------- the jebena ---------- */
+#buddy { position: fixed; z-index: 25; right: 22px; bottom: 14px; width: 104px; height: 130px; padding: 0; border: 0; background: none; border-radius: 24px; transition: scale var(--t-move) var(--lg-ease); } #buddy:hover { scale: 1.06; }
+#buddy svg { width: 100%; height: 100%; overflow: visible; fill: initial; stroke: none; }
+#buddy .floor { fill: #03281a; opacity: 0.22; } #buddy .line, #buddy .handle { fill: none; stroke: var(--pot-line); stroke-linecap: round; } #buddy .handle { stroke: var(--pot); }
+#buddy .pot, #buddy .lid * { stroke: var(--pot-line); stroke-width: 4.5; stroke-linejoin: round; } #buddy .pot { fill: var(--pot); } #buddy .lid * { fill: var(--gold); }
+#buddy .ring { fill: #fff8e8; stroke: var(--pot-line); stroke-width: 4; } #buddy .glass { fill: #053a26; } #buddy .iris circle { fill: #1d9a68; } #buddy .iris { transition: transform 90ms linear; } #buddy .iris text { fill: #fff; font: 800 22px var(--am); stroke: none; } #buddy .glint { fill: #fff; }
+#buddy .shutter path { fill: var(--pot); stroke: var(--pot-line); stroke-width: 2; transform-box: fill-box; transform: scaleY(0); } #buddy .shutter path:first-child { transform-origin: 50% 0; } #buddy .shutter path:last-child { transform-origin: 50% 100%; }
+#buddy .mouth { fill: none; stroke: #fff8e8; stroke-width: 3.5; stroke-linecap: round; } #buddy .sad { display: none; } #buddy[data-mood="sad"] .sad { display: inline; } #buddy[data-mood="sad"] .smile { display: none; }
+#buddy .steam path { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; opacity: 0; } #buddy .lean { transform: rotate(var(--lean, 0deg)); transform-origin: 66px 144px; transition: transform 200ms ease-out; } #buddy .jump { transform-box: view-box; transform-origin: 66px 146px; }
+#buddy.dressed .lid { display: none; } #buddy.asleep .shutter path { transform: scaleY(1); }
+@media (prefers-reduced-motion: no-preference) {
+  #buddy:not(.asleep) .shutter path { animation: blink 5.5s infinite; } @keyframes blink { 0%, 95%, 100% { transform: scaleY(0); } 97.5% { transform: scaleY(1); } }
+  #buddy[data-mood="happy"] .jump { animation: hop 0.6s var(--lg-ease) 2; } @keyframes hop { 0%, 100% { transform: none; } 25% { transform: scale(1.1, 0.88); } 55% { transform: translateY(-22px) scale(0.95, 1.07) rotate(-5deg); } }
+  #buddy[data-mood="sad"] .jump { animation: droop 0.5s ease-out 2; } @keyframes droop { 30% { transform: rotate(-7deg); } 70% { transform: rotate(7deg); } }
+  #buddy:is([data-mood="happy"], .saying) .steam path { animation: steam 1.3s ease-out 2; } #buddy .steam path:last-child { animation-delay: 0.2s !important; } @keyframes steam { 0% { opacity: 0; transform: translateY(12px); } 35% { opacity: 0.95; } 100% { opacity: 0; transform: translateY(-16px); } }
+  #buddy.saying .iris circle { animation: pulse 0.7s ease-in-out 3; } @keyframes pulse { 50% { fill: #2fd08f; } }
+}
+.buddy-bubble { position: fixed; z-index: 26; right: 24px; bottom: 156px; width: max-content; max-width: min(360px, calc(100vw - 32px)); padding: 16px; border-radius: 24px; background: #fff; color: #06301f; box-shadow: 0 14px 40px rgba(3,40,26,0.34); animation: pop 0.3s var(--lg-ease); }
+.buddy-bubble::after { content: ""; position: absolute; right: 48px; bottom: -8px; width: 20px; height: 20px; border-radius: 5px; background: inherit; rotate: 45deg; }
+.buddy-bubble p { margin: 0; font-weight: 800; } .buddy-bubble .hint { font-weight: 600; color: #2a5c46; } .bb-word { display: flex; align-items: center; gap: 14px; line-height: 1.25; } .bb-pic { width: 84px; height: 84px; border-radius: 18px; overflow: hidden; flex: none; } .bb-pic img { width: 100%; height: 100%; object-fit: cover; }
+.bb-word b { display: block; font-size: 1.8rem; } .bb-word div span { color: #2a5c46; font-weight: 700; } .bb-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.buddy-bubble .btn { padding: 8px 14px; font-size: 0.92rem; box-shadow: none; } .buddy-bubble .btn-ghost, .chip-btn { background: #e3f8ee; color: #06301f; } .chip-btn { min-height: var(--tap); padding: 0 14px; border: 0; border-radius: 999px; font-weight: 700; font-size: 0.9rem; } .chip-btn:hover { background: #c9f1de; } .chip-btn[aria-pressed="true"] { background: #0a6040; color: #fff; }
+
+@media (max-width: 859px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding: 20px 0 22px; gap: 26px; } .hero-title { font-size: clamp(2.3rem, 11.5vw, 4rem); } .hero-sub { margin: 14px 0 18px; font-size: 1.02rem; } .hero-stage { border-width: 7px; } .hero-tag b { font-size: 1.25rem; }
+  .hero-go .btn { flex: 1 1 auto; } .hero-bar { padding-right: 76px; } .band button { min-height: 60px; } .band span { width: 42px; height: 42px; }
+  #buddy { right: 12px; bottom: calc(92px + env(safe-area-inset-bottom)); width: 66px; height: 82px; } .buddy-bubble { right: 12px; bottom: calc(184px + env(safe-area-inset-bottom)); } .buddy-bubble::after { right: 24px; }
+  /* On a small screen it leaves the camera, the games and the open picture to themselves. */
+  body:has(#fidelPanel:not([hidden]), #game:not([hidden]), #memory:not([hidden]), #letters:not([hidden]), #practice:not([hidden]), #sceneView:not([hidden]), #fidelSheet:not([hidden])) #buddy, body:not(.landing):has(#viewRow:not([hidden])) #buddy { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { body::before, .band-run { animation: none; } .band { overflow-x: auto; } .band .copy { display: none; } .hero-lens, .hero-tag, #buddy, #buddy * { transition: none; } }

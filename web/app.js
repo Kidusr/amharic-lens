@@ -78,6 +78,9 @@ function saveJSON(key, value) {
   try { localStorage.setItem(cfg.storagePrefix + key, JSON.stringify(value)); } catch { /* private mode */ }
 }
 
+// Lets the jebena and the background react: "spoke" (a word or letter), "mood" (happy or sad).
+const tell = (name, detail) => dispatchEvent(new CustomEvent(name, { detail }));
+
 // ---------- audio ----------
 const audioCache = new Map();
 function play(id) {
@@ -91,6 +94,7 @@ function play(id) {
   a.playbackRate = state.slow ? cfg.speech.slowRate : 1;
   a.currentTime = 0;
   a.play().catch(() => {});
+  tell("spoke", { ch: word.am, word });
   const now = performance.now();
   state.lastSpoken.set(id, now);
   state.lastAnySpoken = now;
@@ -104,6 +108,7 @@ function maybeSpeak(id) {
 
 let chime;
 function successChime() {
+  tell("mood", "happy");
   try {
     chime = chime || new (window.AudioContext || window.webkitAudioContext)();
     const t = chime.currentTime;
@@ -712,6 +717,7 @@ function popBubble(b) {
     b.el.classList.remove("wrong");
     void b.el.offsetWidth;
     b.el.classList.add("wrong");
+    tell("mood", "sad");
     sayTarget();
     return;
   }
@@ -809,6 +815,7 @@ function showTab(tab, { push = false } = {}) {
   $("fidelPanel").hidden = tab !== "fidel";
   $("playPanel").hidden = tab !== "play";
   els.viewRow.hidden = tab !== "explore";   // the camera belongs to Explore
+  $("landing").hidden = tab !== "explore";
   if (tab === "fidel") fidel.show(); else fidel.hide();
   // Picture worlds sit under the camera on Explore; a picture that is open closes on a tab change.
   if (!scenes.view.hidden) scenes.close();
@@ -849,7 +856,6 @@ function wire() {
   });
   els.startBtn.addEventListener("click", startCamera);
   els.photo.addEventListener("change", (e) => usePhoto(e.target.files[0]));
-  $("toScenes").addEventListener("click", () => $("sceneWrap").scrollIntoView({ behavior: "smooth", block: "start" }));
   els.photo2.addEventListener("change", (e) => usePhoto(e.target.files[0]));
   els.flip.addEventListener("click", () => {
     state.facing = state.facing === "environment" ? "user" : "environment";
@@ -935,6 +941,9 @@ async function init() {
   renderWords();
   setTab(tabFromHash() || tabIds()[0]);
   setupOffline();
+  sky.start();
+  buddy.start();
+  landing.start();
 }
 
 // Works without internet once saved, and can be installed like a phone app.
